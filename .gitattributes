@@ -1,5 +1,6 @@
-# Referências e Evolução ficam byte a byte iguais ao original
-Referência/** -text
-Evolução/** -text
 *.md text eol=lf
 *.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.png binary
+*.jpg binary

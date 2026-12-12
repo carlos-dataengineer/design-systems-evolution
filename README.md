@@ -1,16 +1,18 @@
 # Design Systems Evolution
 
-Uma equipe de agentes para o Claude Code que monta sites completos, do briefing até a publicação, usando como base uma coleção de design systems de referência.
+Uma equipe de agentes para o Claude Code que monta sites e dashboards completos, do briefing até a publicação, usando como base uma coleção de design systems de referência.
 
 Eu criei este projeto porque cansei de pedir "faz um site bonito" para uma IA e receber sempre a mesma landing page genérica. O que faz um site parecer profissional é ter um ponto de partida visual forte e passar por várias mãos: alguém que entende o negócio, alguém que escreve, alguém que desenha, alguém que programa e alguém que revisa. Então separei cada uma dessas funções em um agente e dei a todos a mesma biblioteca de referências para consultar.
 
-Cada site que sai daqui deixa um design system novo na pasta `Evolução/`. Com o tempo, a biblioteca cresce e os próximos projetos ficam com mais opções de referência. Daí o nome.
+Funciona como um plugin do Claude Code. Você instala uma vez e esquece: em qualquer pasta, sempre que pedir um site ou um dashboard, o Claude pergunta se você quer usar o Design Systems Evolution antes de começar.
+
+Cada site entregue deixa um design system novo na coleção `Evolução`. Com o tempo, a biblioteca cresce e os próximos projetos ficam com mais opções de referência. Daí o nome.
 
 ![Galeria de referências, temas escuros](docs/img/galeria-escuro.jpg)
 
 ![Galeria de referências, temas claros](docs/img/galeria-claro.jpg)
 
-<sub>Galeria local gerada pelo projeto (`Referência/galeria.html`). As prévias são dos modelos da galeria [ASIMOV Design Systems](https://ds.asimov.academy/) e pertencem aos seus autores.</sub>
+<sub>Galeria gerada pelo plugin no seu computador. As prévias são dos modelos da galeria [ASIMOV Design Systems](https://ds.asimov.academy/) e pertencem aos seus autores.</sub>
 
 ## Como funciona
 
@@ -20,9 +22,11 @@ O processo para em três momentos para você aprovar antes de seguir: depois do 
 
 ```mermaid
 flowchart TD
-    A([Seu pedido]) --> D{{Diretor<br/>/criar-site}}
+    A([Você pede um site<br/>ou dashboard]) --> Q{Usar o Design<br/>Systems Evolution?}
+    Q -- não --> N([Claude segue normal])
+    Q -- sim --> D{{Diretor}}
     D --> B[Briefing]
-    B --> R[Escolha das referências<br/>Referência/ e Evolução/]
+    B --> R[Escolha das referências<br/>biblioteca + Evolução]
     R --> OK1([Você aprova])
     OK1 --> IA[Arquitetura do site]
     IA --> T[Textos]
@@ -40,7 +44,7 @@ flowchart TD
     QA -- precisa ajustar --> D
     QA -- aprovado --> OK3([Você aprova])
     OK3 --> P[Publicação]
-    P --> EV[(Evolução/<br/>novo design system)]
+    P --> EV[(Evolução<br/>novo design system)]
     EV -. vira referência .-> R
 ```
 
@@ -48,7 +52,7 @@ flowchart TD
 
 | Etapa | Agente | O que faz |
 |---|---|---|
-| | Diretor (`/criar-site`) | Conversa com você, distribui as tarefas, confere cada entrega e anota o andamento |
+| | Diretor (skill `criar-site`) | Conversa com você, distribui as tarefas, confere cada entrega e anota o andamento |
 | 01 | `estrategista-de-briefing` | Entende o negócio, o público, o objetivo do site e o que falta saber |
 | 02 | `curador-de-referencias` | Escolhe de 2 a 4 modelos da biblioteca e diz o que aproveitar de cada um |
 | 03 | `arquiteto-de-informacao` | Define as páginas, a ordem das seções e o caminho até a conversão |
@@ -61,80 +65,83 @@ flowchart TD
 | 10 | `auditor-de-acessibilidade` | Confere contraste, teclado, leitores de tela e formulários (WCAG 2.2 AA) |
 | 10 | `especialista-seo-performance` | Cuida de metadados, dados estruturados e velocidade de carregamento |
 | 10 | `revisor-de-qualidade` | Abre o site no navegador em 4 tamanhos de tela, testa tudo e dá uma nota de 0 a 100 |
-| 11 | `publicador` | Prepara a entrega, publica (só com a sua autorização) e guarda o design system em `Evolução/` |
+| 11 | `publicador` | Prepara a entrega, publica (só com a sua autorização) e guarda o design system na coleção `Evolução` |
 
 Um site só é considerado pronto com nota 85 ou mais e nenhum problema grave. Os critérios estão em [docs/padrao-de-qualidade.md](docs/padrao-de-qualidade.md).
 
 ## Instalação
 
-### O que você precisa
+Você precisa do [Claude Code](https://claude.com/claude-code) (terminal, app desktop na aba Code ou extensão de IDE) e do Python 3.10 ou mais novo. Node.js e FFmpeg são opcionais: o primeiro roda o Lighthouse nas revisões e o segundo ajuda a tratar imagens.
 
-- [Claude Code](https://claude.com/claude-code), no terminal ou no app desktop do Claude
-- Python 3.10 ou mais novo
-- Git
-- Opcional: Node.js (para rodar o Lighthouse) e FFmpeg (para tratar imagens e vídeos)
+Dentro do Claude Code, rode:
 
-### 1. Baixe o projeto
-
-```bash
-git clone https://github.com/carlos-dataengineer/design-systems-evolution.git
-cd design-systems-evolution
+```
+/plugin marketplace add carlos-dataengineer/design-systems-evolution
+/plugin install design-systems-evolution@design-systems-evolution
 ```
 
-No Windows, ative os caminhos longos antes de baixar as referências. Alguns arquivos delas passam do limite de 260 caracteres:
+Nas versões mais novas do Claude Code dá para fazer em um passo só:
 
-```bash
-git config --global core.longpaths true
+```
+/plugin install design-systems-evolution --marketplace carlos-dataengineer/design-systems-evolution
 ```
 
-### 2. Baixe as referências
-
-Os modelos não ficam guardados neste repositório porque não são meus. O script abaixo baixa todos direto da galeria original para a pasta `Referência/`:
+Prefere o terminal? O equivalente é:
 
 ```bash
-python scripts/baixar_referencias.py
+claude plugin marketplace add carlos-dataengineer/design-systems-evolution
+claude plugin install design-systems-evolution@design-systems-evolution
 ```
 
-São cerca de 40 design systems e 260 MB. Depois gere o catálogo e a galeria local (precisa do Pillow):
+Pronto. Abra uma sessão nova e está ativo em todas as pastas. Não tem mais nada para configurar.
 
-```bash
-pip install pillow
-python scripts/gerar_catalogo.py
+Para gerar a galeria com o tema de cada modelo, instale também o Pillow (`pip install pillow`). Sem ele tudo funciona, só a galeria fica sem a marcação de claro e escuro.
+
+### Primeiro uso
+
+Na primeira vez que você aceitar usar o Design Systems Evolution, o plugin baixa a biblioteca de referências direto da galeria original. São cerca de 40 design systems e 260 MB, baixados uma vez só. Enquanto isso, a equipe já começa o briefing.
+
+Os modelos não vêm dentro do plugin porque não são meus. Eles ficam na pasta de dados do plugin, que não é apagada quando o plugin atualiza:
+
+```
+~/.claude/plugins/data/design-systems-evolution-design-systems-evolution/
+  Referência/   biblioteca de modelos, CATALOGO.md e galeria.html
+  Evolução/     design systems dos sites que você já entregou
 ```
 
-No Windows, se o comando `python` não funcionar, use `py` no lugar.
+### Atualizar e desinstalar
 
-### 3. Abra no Claude
+Quando eu publicar uma versão nova, atualize pelo menu `/plugin` ou com:
 
-Os agentes e os comandos já estão dentro da pasta `.claude/`. Não precisa instalar nada além disso: basta abrir o Claude Code dentro da pasta do projeto.
-
-No terminal:
-
-```bash
-claude
+```
+/plugin marketplace update design-systems-evolution
 ```
 
-No app desktop, vá na aba Code e escolha a pasta `design-systems-evolution` como pasta de trabalho.
+Para desligar sem remover, use o menu `/plugin`. Para remover, `/plugin uninstall design-systems-evolution`.
 
-Para conferir se carregou, digite `/` e veja se `criar-site` e `atualizar-referencias` aparecem na lista. No terminal, o comando `/agents` mostra os 13 agentes do projeto.
-
-> Os agentes dependem das pastas `Referência/`, `templates/` e `docs/`, por isso funcionam melhor dentro deste projeto. Se quiser usar em outro lugar, copie a pasta inteira, não só o `.claude/`.
+> Desinstalar apaga a pasta de dados, inclusive a sua coleção `Evolução`. Se quiser guardar os design systems que você criou, copie essa pasta antes.
 
 ## Como usar
 
-Digite `/criar-site` e descreva o site com as suas palavras. Quanto mais contexto, melhor, mas não precisa ter tudo pronto: o que faltar vira pergunta no briefing.
+Peça o site ou o dashboard do jeito que você pediria para uma pessoa, em qualquer pasta. O Claude responde com uma pergunta só:
 
 ```
-/criar-site Landing page para a Navalha, uma barbearia em Curitiba.
+Deseja usar a tecnologia de criação de sites futuristas Design Systems Evolution?
+```
+
+Respondeu sim, a equipe entra em ação. Respondeu não, o Claude faz do jeito normal e não pergunta de novo naquela conversa. Pedidos que não são de criação, como "o site está lento" ou "corrige o bug do dashboard", passam direto, sem pergunta.
+
+Também dá para chamar direto, sem esperar a pergunta:
+
+```
+/design-systems-evolution:criar-site Landing page para a Navalha, uma barbearia em Curitiba.
 O objetivo é fazer o cliente agendar pelo WhatsApp. Público de 25 a 45 anos,
 estilo clássico com um toque moderno. Tenho logo e umas 10 fotos do espaço.
 ```
 
-A partir daí o diretor cria a pasta do site e vai chamando os agentes. Você acompanha pelos arquivos em `sites/<nome-do-site>/_projeto/` e responde quando ele parar para aprovação.
+Quanto mais contexto, melhor, mas não precisa ter tudo pronto: o que faltar vira pergunta no briefing. O diretor avisa onde vai criar o site (normalmente em `sites/<nome>/` na pasta em que você está, ou dentro do seu projeto, se for o caso) e para nos três pontos de aprovação.
 
-Para continuar um site em outro dia, é só chamar `/criar-site` de novo e citar o nome. O andamento fica salvo em `sites/<nome-do-site>/_projeto/estado.md` e ele retoma de onde parou.
-
-Para pedir ajustes depois de pronto, fale normalmente ("o título do topo está grande demais no celular", "troca a cor dos botões"). O diretor manda cada correção para o agente responsável e roda a revisão de novo.
+Para continuar outro dia, peça para continuar o site pelo nome. O andamento fica salvo em `_projeto/estado.md` e ele retoma de onde parou. Para ajustes, fale normalmente ("o título do topo está grande demais no celular", "troca a cor dos botões"): o diretor manda cada correção para o agente certo e roda a revisão de novo.
 
 ### O que você recebe
 
@@ -148,24 +155,21 @@ sites/navalha/
 
 ### Ver e atualizar as referências
 
-Abra `Referência/galeria.html` no navegador para ver todos os modelos, filtrar por tema claro ou escuro e buscar por nome, fonte ou cor. A lista com fontes e paletas de cada um também está em `Referência/CATALOGO.md`.
+Abra `galeria.html` na pasta `Referência` (caminho acima) para ver todos os modelos, filtrar por tema claro ou escuro e buscar por nome, fonte ou cor. Quando a galeria original publicar modelos novos, rode `/design-systems-evolution:atualizar-referencias`. Ele baixa só o que falta.
 
-Quando a galeria original publicar modelos novos, rode `/atualizar-referencias` no Claude ou o script `scripts/baixar_referencias.py` de novo. Ele baixa só o que falta.
-
-## Estrutura
+## Estrutura do repositório
 
 ```
-.claude/agents/   os 13 agentes especialistas
-.claude/skills/   /criar-site (diretor) e /atualizar-referencias
-Referência/       modelos baixados da galeria (não versionados) + catálogo
-Evolução/         design systems criados pelos sites deste projeto
-sites/            um diretório por site
-templates/        modelos de briefing e de controle de andamento
-docs/             fluxo detalhado e critérios de qualidade
+.claude-plugin/   manifesto do plugin, marketplace e ícone
+agents/           os 13 agentes especialistas
+skills/           criar-site (diretor) e atualizar-referencias
+hooks/            detector de pedidos de site e dashboard
 scripts/          download das referências e geração do catálogo
+templates/        modelos de briefing e de controle de andamento
+docs/             fluxo detalhado, critérios de qualidade e imagens
 ```
 
-O passo a passo de cada etapa, com os arquivos que cada agente lê e escreve, está em [docs/fluxo.md](docs/fluxo.md).
+O passo a passo de cada etapa, com os arquivos que cada agente lê e escreve, está em [docs/fluxo.md](docs/fluxo.md). Quem quiser mexer no código encontra as orientações em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Algumas regras que os agentes seguem
 
@@ -177,4 +181,4 @@ O passo a passo de cada etapa, com os arquivos que cada agente lê e escreve, es
 
 O código e a documentação deste projeto (agentes, comandos, scripts, modelos e textos) estão sob a [licença MIT](LICENSE).
 
-Os design systems baixados para `Referência/` vêm da galeria [ASIMOV Design Systems](https://ds.asimov.academy/) e continuam pertencendo aos seus autores. Eles não fazem parte deste repositório e não estão cobertos pela licença MIT.
+Os design systems da biblioteca de referências vêm da galeria [ASIMOV Design Systems](https://ds.asimov.academy/) e continuam pertencendo aos seus autores. Eles são baixados no seu computador, não fazem parte deste repositório e não estão cobertos pela licença MIT.

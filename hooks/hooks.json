@@ -1,0 +1,16 @@
+{
+  "description": "Quando a mensagem pede a criação de um site, landing page ou dashboard, pede ao Claude que pergunte primeiro se a pessoa quer usar o Design Systems Evolution. Não bloqueia nem altera nada.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/sugestao.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

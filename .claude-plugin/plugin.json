@@ -1,0 +1,14 @@
+{
+  "name": "design-systems-evolution",
+  "version": "1.0.0",
+  "description": "Equipe de 13 agentes que cria sites e dashboards completos, do briefing à publicação, a partir de uma biblioteca de design systems de referência. Pergunta antes de entrar em ação sempre que você pede um site ou dashboard.",
+  "author": {
+    "name": "carlos-dataengineer",
+    "url": "https://github.com/carlos-dataengineer"
+  },
+  "homepage": "https://github.com/carlos-dataengineer/design-systems-evolution",
+  "repository": "https://github.com/carlos-dataengineer/design-systems-evolution",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": ["sites", "landing-page", "dashboard", "design-system", "web-design", "frontend", "agentes"]
+}

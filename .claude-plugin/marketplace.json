@@ -1,0 +1,26 @@
+{
+  "name": "design-systems-evolution",
+  "owner": {
+    "name": "carlos-dataengineer",
+    "url": "https://github.com/carlos-dataengineer"
+  },
+  "metadata": {
+    "description": "Marketplace do Design Systems Evolution: agentes para criar sites e dashboards no Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "design-systems-evolution",
+      "source": "./",
+      "description": "Diretor + 13 agentes especialistas que criam sites e dashboards completos a partir de uma biblioteca de design systems de referência.",
+      "version": "1.0.0",
+      "author": {
+        "name": "carlos-dataengineer"
+      },
+      "homepage": "https://github.com/carlos-dataengineer/design-systems-evolution",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["sites", "dashboard", "design-system", "agentes"]
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 fontes, paleta principal e seções, para os agentes escolherem referências rápido.
 
 Uso:
-    python scripts/gerar_catalogo.py            # Referência/
-    python scripts/gerar_catalogo.py Evolução   # design systems próprios
+    python scripts/gerar_catalogo.py <pasta>
+A pasta é a Referência/ ou a Evolução/ (no plugin, dentro de ${CLAUDE_PLUGIN_DATA}).
 Só lê arquivos (HTML/CSS/JS como texto e a prévia JPG); não executa nada das referências.
 """
 import html as html_lib
@@ -14,8 +14,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
-REF = RAIZ / "Referência"
 
 GENERICAS = {"sans-serif", "serif", "monospace", "system-ui", "inherit", "initial",
              "-apple-system", "blinkmacsystemfont", "segoe ui", "arial", "helvetica",
@@ -131,8 +129,9 @@ render();
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    pasta_alvo = RAIZ / (sys.argv[1] if len(sys.argv) > 1 else "Referência")
-    origem = pasta_alvo.name
+    pasta_alvo = Path(sys.argv[1] if len(sys.argv) > 1 else "Referência").expanduser().resolve()
+    pasta_alvo.mkdir(parents=True, exist_ok=True)
+    origem = "Referência" if pasta_alvo.name.lower().startswith("refer") else "Evolução"
     arq_cat = pasta_alvo / "catalogo.json"
     cat = {c["pasta"]: c for c in json.loads(arq_cat.read_text(encoding="utf-8"))} if arq_cat.exists() else {}
     fichas = []
@@ -152,8 +151,8 @@ def main() -> None:
     (pasta_alvo / "catalogo-detalhado.json").write_text(json.dumps(fichas, ensure_ascii=False, indent=2), encoding="utf-8")
 
     titulo_pag = "Referências · Design Systems" if origem == "Referência" else "Evolução · Design Systems próprios"
-    fonte = ("copiados de https://ds.asimov.academy/ (atualize com `python scripts/baixar_referencias.py`)"
-             if origem == "Referência" else "criados por este projeto, um por site entregue")
+    fonte = ("copiados de https://ds.asimov.academy/ (atualize com /design-systems-evolution:atualizar-referencias)"
+             if origem == "Referência" else "criados pelo Design Systems Evolution, um por site entregue")
     linhas = [
         f"# {titulo_pag}",
         "",

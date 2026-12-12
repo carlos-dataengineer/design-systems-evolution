@@ -2,9 +2,10 @@
 
 ```mermaid
 flowchart TD
-    U([Pedido do usuário]) --> D{{Diretor · /criar-site}}
+    U([Pedido de site ou dashboard]) --> PQ{Usar o Design<br/>Systems Evolution?}
+    PQ -- sim --> D{{Diretor · criar-site}}
     D --> B[01 Estrategista de briefing]
-    B --> R[02 Curador de referências<br/>Referência/ + Evolução/]
+    B --> R[02 Curador de referências<br/>Referência + Evolução]
     R --> A1([Aprovação A<br/>briefing + referências])
     A1 --> IA[03 Arquiteto de informação]
     IA --> C[04 Redator UX]
@@ -23,16 +24,18 @@ flowchart TD
     QA -- reprovado --> D
     QA -- aprovado --> A3([Aprovação C<br/>site])
     A3 --> P[11 Publicador]
-    P --> EV[(Evolução/<br/>novo design system)]
+    P --> EV[(Evolução<br/>novo design system)]
     EV -. referência para o próximo site .-> R
 ```
 
 ## Arquivos por etapa
 
+Os caminhos entre `<>` são resolvidos pelo diretor: `<PLUGIN>` é a pasta do plugin, `<DADOS>` a pasta de dados (com `Referência/` e `Evolução/`) e `<SITE>` a pasta do site. As colunas abaixo mostram caminhos dentro de `<SITE>`, salvo indicação.
+
 | Etapa | Agente | Lê | Escreve |
 |---|---|---|---|
-| 01 | estrategista-de-briefing | pedido, `templates/briefing.md` | `_projeto/00-briefing.md` |
-| 02 | curador-de-referencias | 00, `Referência/CATALOGO.md`, arquivos das referências | `_projeto/01-referencias.md` |
+| 01 | estrategista-de-briefing | pedido, `<PLUGIN>/templates/briefing.md` | `_projeto/00-briefing.md` |
+| 02 | curador-de-referencias | 00, `<DADOS>/Referência/CATALOGO.md`, arquivos das referências | `_projeto/01-referencias.md` |
 | 03 | arquiteto-de-informacao | 00, 01 | `_projeto/02-arquitetura.md` |
 | 04 | redator-ux | 00, 02 | `_projeto/03-conteudo.md` |
 | 05 | diretor-de-arte | 00–03, referências | `_projeto/04-direcao-visual.md` |
@@ -43,4 +46,4 @@ flowchart TD
 | 10a | auditor-de-acessibilidade | site | `_projeto/09-acessibilidade.md` |
 | 10b | especialista-seo-performance | site, 03 | `_projeto/08-seo-performance.md` |
 | 10c | revisor-de-qualidade | tudo | `_projeto/07-qa.md`, `_projeto/capturas/` |
-| 11 | publicador | site aprovado | `entrega/`, `Evolução/<slug>-design-system/`, `sites/REGISTRO.md` |
+| 11 | publicador | site aprovado | `entrega/`, `<DADOS>/Evolução/<slug>-design-system/`, `<DADOS>/REGISTRO.md` |

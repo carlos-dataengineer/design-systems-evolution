@@ -1,9 +1,11 @@
-"""Baixa (ou atualiza) todos os design systems de https://ds.asimov.academy/
-para a pasta Referência/ do projeto.
+"""Baixa (ou atualiza) todos os design systems de https://ds.asimov.academy/.
 
 Uso:
-    python scripts/baixar_referencias.py            # baixa só o que falta
-    python scripts/baixar_referencias.py --forcar   # baixa tudo de novo
+    python scripts/baixar_referencias.py <pasta-destino>            # baixa só o que falta
+    python scripts/baixar_referencias.py <pasta-destino> --forcar   # baixa tudo de novo
+
+No plugin, a pasta-destino é ${CLAUDE_PLUGIN_DATA}/Referência (sobrevive às atualizações).
+Sem pasta-destino, usa ./Referência na pasta atual.
 
 A galeria publica um manifest (gallery-manifest.json) com a lista completa de
 arquivos de cada design system. O script lê esse manifest, baixa cada arquivo
@@ -19,8 +21,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BASE = "https://ds.asimov.academy/"
-RAIZ = Path(__file__).resolve().parent.parent
-DESTINO = RAIZ / "Referência"
 UA = {"User-Agent": "Mozilla/5.0 (design-systems-evolution downloader)"}
 
 
@@ -56,6 +56,9 @@ def longo_caminho(p: Path) -> str:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     forcar = "--forcar" in sys.argv
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    DESTINO = Path(args[0]).expanduser().resolve() if args else Path.cwd() / "Referência"
+    print(f"Destino: {DESTINO}")
     manifest = json.loads(baixar(BASE + "gallery-manifest.json"))
     DESTINO.mkdir(parents=True, exist_ok=True)
 

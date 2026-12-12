@@ -19,7 +19,8 @@
 - **3 objeções a vencer:** 1. … 2. … 3. …
 
 ## 4. Tipo e tamanho
-- **Tipo:** landing page · institucional · portfólio · loja · SaaS/produto · evento · blog
+- **Tipo:** landing page · institucional · portfólio · loja · SaaS/produto · evento · blog · dashboard/painel
+- **Se for dashboard:** de onde vêm os dados (planilha, API, banco), quem usa, quais decisões ele precisa apoiar, indicadores principais, filtros, frequência de atualização
 - **Páginas previstas:** 
 - **Idioma(s):** 
 

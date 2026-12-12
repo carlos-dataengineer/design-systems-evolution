@@ -10,12 +10,8 @@ desktop.ini
 # local do Claude Code
 .claude/settings.local.json
 
-# pacotes gerados na entrega (recriados pelo publicador)
-sites/*/entrega/
 
-# Referência/: material de terceiros, recriado com scripts/baixar_referencias.py
-# (só o catálogo gerado por nós vai para o repositório)
-Referência/*
-!Referência/CATALOGO.md
-!Referência/catalogo.json
-!Referência/catalogo-detalhado.json
+# sites e referências criados durante testes locais
+Referência/
+Evolução/
+sites/

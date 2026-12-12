@@ -1,0 +1,42 @@
+# Como contribuir
+
+O Design Systems Evolution é um plugin do Claude Code. Esta página é para quem quer mexer nos agentes, nas skills ou nos scripts.
+
+## Testar uma alteração localmente
+
+Clone o repositório e instale o plugin a partir da pasta local. Assim, cada mudança que você salvar vale na próxima sessão do Claude:
+
+```bash
+git clone https://github.com/carlos-dataengineer/design-systems-evolution.git
+claude plugin marketplace add ./design-systems-evolution
+claude plugin install design-systems-evolution@design-systems-evolution
+```
+
+Antes de abrir um pull request, rode a validação:
+
+```bash
+claude plugin validate .
+```
+
+Se você já tinha o plugin instalado pelo GitHub, desinstale antes para não ter dois iguais.
+
+## Onde fica cada coisa
+
+| Pasta | Conteúdo |
+|---|---|
+| `.claude-plugin/` | `plugin.json`, `marketplace.json` e o ícone |
+| `agents/` | os 13 agentes. Eles não usam caminhos fixos: recebem do diretor `<PLUGIN>`, `<DADOS>`, `<REFERENCIAS>`, `<EVOLUCAO>` e `<SITE>` |
+| `skills/criar-site/` | o diretor. Resolve `${CLAUDE_PLUGIN_ROOT}` e `${CLAUDE_PLUGIN_DATA}` e passa os caminhos absolutos para os agentes |
+| `skills/atualizar-referencias/` | baixa ou atualiza a biblioteca |
+| `hooks/` | `hooks.json` registra o hook `UserPromptSubmit`; `sugestao.sh` chama `sugestao.py`, que detecta pedidos de site ou dashboard |
+| `scripts/` | `baixar_referencias.py <destino>` e `gerar_catalogo.py <pasta>` |
+| `templates/`, `docs/` | modelos de briefing e estado, fluxo e critérios de qualidade |
+
+A pasta de dados (`${CLAUDE_PLUGIN_DATA}`, normalmente `~/.claude/plugins/data/design-systems-evolution-design-systems-evolution/`) guarda `Referência/`, `Evolução/` e `REGISTRO.md`. Ela sobrevive às atualizações do plugin e só some na desinstalação.
+
+## Regras
+
+- Nada de material de terceiros no repositório. Os modelos de referência são baixados no computador de cada pessoa.
+- O detector precisa ser rápido e nunca pode bloquear a mensagem: qualquer erro termina em silêncio.
+- Ao mudar um agente ou uma skill, suba a versão em `plugin.json` e em `marketplace.json`.
+- Textos em português do Brasil, diretos, sem travessão.
