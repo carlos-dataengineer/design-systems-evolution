@@ -1,0 +1,972 @@
+[
+  {
+    "pasta": "aetheris-web3-72-design-system",
+    "nome": "Aetheris Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Inter",
+      "JetBrains Mono"
+    ],
+    "paleta": [
+      "#00ffa3",
+      "#ffffff",
+      "#030303",
+      "#e0e0e0",
+      "#080808",
+      "#1a1a1a",
+      "#a3a3a3",
+      "#888888"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 27,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "asimov-design-system",
+    "nome": "Asimov Academy Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Inter",
+      "Voltaire",
+      "Instrument Serif",
+      "DM Sans"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#050505",
+      "#000000",
+      "#14b8a6",
+      "#0d9488",
+      "#fafafa",
+      "#2dd4bf",
+      "#5eead4"
+    ],
+    "secoes": [
+      "components",
+      "overview"
+    ],
+    "arquivos": 161,
+    "criado": "2026-09-18"
+  },
+  {
+    "pasta": "ateevibes-own-98-design-system",
+    "nome": "Ateevibes Design System",
+    "tema": "claro",
+    "fontes": [
+      "Anton",
+      "Archivo",
+      "JetBrains Mono",
+      "Impact"
+    ],
+    "paleta": [
+      "#3a3733",
+      "#111010",
+      "#ffffff",
+      "#dc201e",
+      "#f8f3ec",
+      "#8c8880",
+      "#9ca3af",
+      "#fafafa"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 20,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "aura-cloud-design-system",
+    "nome": "Aura Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Oxygen",
+      "Ubuntu",
+      "Cantarell",
+      "Fira Sans"
+    ],
+    "paleta": [
+      "#000000",
+      "#ffffff",
+      "#9ca3af",
+      "#2dd4bf",
+      "#d1d5db",
+      "#22d3ee",
+      "#6b7280",
+      "#06b6d4"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 34,
+    "criado": "2026-09-26"
+  },
+  {
+    "pasta": "auragen-design-system",
+    "nome": "AuraGen Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Manrope",
+      "Inter",
+      "Geist Mono",
+      "Nunito"
+    ],
+    "paleta": [
+      "#020617",
+      "#ffffff",
+      "#000000",
+      "#1d4ed8",
+      "#606060",
+      "#171717",
+      "#e879f9",
+      "#8484ff"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 68,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "auralis-design-system",
+    "nome": "Auralis Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Onest",
+      "googleSans"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#000000",
+      "#868e96",
+      "#1b1d20",
+      "#b552ff",
+      "#b579ff",
+      "#aab2ba",
+      "#6fff85"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 21,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "aurora-garden-design-system",
+    "nome": "Aurora Garden Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Manrope",
+      "Geist Mono",
+      "Nunito",
+      "Geist"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#06b6d4",
+      "#a3a3a3",
+      "#facc15",
+      "#d4d4d4",
+      "#000000",
+      "#0a0a0a",
+      "#0284c7"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 32,
+    "criado": "2026-09-30"
+  },
+  {
+    "pasta": "barbershop-landing-51-design-system",
+    "nome": "Blade & Co. Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Inter",
+      "Playfair Display",
+      "Bebas Neue"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#000000",
+      "#c8a97e",
+      "#0a0a0a",
+      "#141414",
+      "#fafaf9",
+      "#a8885e",
+      "#e8e6e1"
+    ],
+    "secoes": [],
+    "arquivos": 42,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "clarix-design-system",
+    "nome": "Clarix Design System",
+    "tema": "claro",
+    "fontes": [
+      "Sarabun"
+    ],
+    "paleta": [
+      "#000000",
+      "#f6fafe",
+      "#ffffff",
+      "#111111",
+      "#0091ff",
+      "#00aaff",
+      "#8000ff",
+      "#ff0099"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 32,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "developer-monetizati-design-system",
+    "nome": "Ledger Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Google Sans Flex",
+      "Manrope",
+      "Inter",
+      "Geist Mono"
+    ],
+    "paleta": [
+      "#0a0b0e",
+      "#121317",
+      "#ffffff",
+      "#000000",
+      "#0c0d10",
+      "#34d399",
+      "#10b981",
+      "#1c1d24"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 61,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "elicyon-design-system",
+    "nome": "Elicyon Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Arial-BoldMT",
+      "ArialMT",
+      "Antique Legacy",
+      "Elicyon"
+    ],
+    "paleta": [
+      "#8d5d52",
+      "#000000",
+      "#ffffff",
+      "#727272",
+      "#c6b5b4",
+      "#f4f2ee",
+      "#907533",
+      "#3a3631"
+    ],
+    "secoes": [],
+    "arquivos": 114,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "esports-tournament-96-design-system",
+    "nome": "Bnb Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Oswald",
+      "Anton",
+      "Permanent Marker"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#000000",
+      "#d92323",
+      "#202020",
+      "#dc2626",
+      "#d1d5db",
+      "#e5e7eb",
+      "#9ca3af"
+    ],
+    "secoes": [],
+    "arquivos": 17,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "fluxora-design-system",
+    "nome": "Fluxora Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Inter"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#3b82f6",
+      "#d4d4d4",
+      "#a3a3a3",
+      "#9ca3af",
+      "#60a5fa",
+      "#0a0a0a",
+      "#d1d5db"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 36,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "follow-design-system",
+    "nome": "FOLLOW.ART Design System",
+    "tema": "claro",
+    "fontes": [
+      "HeadingNow",
+      "Hardbop"
+    ],
+    "paleta": [
+      "#000000",
+      "#ffffff",
+      "#f4793a",
+      "#8e9487",
+      "#c5939d",
+      "#8498ac",
+      "#0000ff",
+      "#9f9f9f"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 161,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "futureui-design-system",
+    "nome": "Future UI Design System",
+    "tema": "claro",
+    "fontes": [
+      "Manrope",
+      "Nunito",
+      "Space Grotesk",
+      "Inter"
+    ],
+    "paleta": [
+      "#e6e6e6",
+      "#0a0a0a",
+      "#a3a3a3",
+      "#404040",
+      "#d4d4d4",
+      "#ffffff",
+      "#262626",
+      "#e5e5e5"
+    ],
+    "secoes": [],
+    "arquivos": 129,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "genlabs-design-system",
+    "nome": "GenLabs Design System",
+    "tema": "claro",
+    "fontes": [
+      "Inter"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#18181b",
+      "#71717a",
+      "#52525b",
+      "#e5e7eb",
+      "#e4e4e7",
+      "#a1a1aa",
+      "#fed7aa"
+    ],
+    "secoes": [],
+    "arquivos": 30,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "glass-green-effect-design-system",
+    "nome": "Glass Green Design System",
+    "tema": "escuro",
+    "fontes": [],
+    "paleta": [
+      "#0e1a2a",
+      "#14b8a6",
+      "#0b1620",
+      "#0b1a28",
+      "#0a1a2b",
+      "#06b6d4",
+      "#0d9488",
+      "#142033"
+    ],
+    "secoes": [],
+    "arquivos": 12,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "grotesk-zero-45-design-system",
+    "nome": "Grotesk Zero Design System",
+    "tema": "claro",
+    "fontes": [
+      "IBM Plex Mono",
+      "Archivo"
+    ],
+    "paleta": [
+      "#f4f1ea",
+      "#ffffff",
+      "#161513",
+      "#0c0b0a",
+      "#d43d17",
+      "#dedacf",
+      "#000000",
+      "#9ca3af"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 24,
+    "criado": "2026-09-30"
+  },
+  {
+    "pasta": "hanzo-design-system",
+    "nome": "Hanzo Design System",
+    "tema": "claro",
+    "fontes": [
+      "Inter Display",
+      "Inter",
+      "Inter Variable",
+      "Instrument Serif"
+    ],
+    "paleta": [
+      "#000000",
+      "#ffffff",
+      "#d9d9d9",
+      "#0099ff",
+      "#ff3700",
+      "#e3e3e3",
+      "#2b2b2b",
+      "#0cb300"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 120,
+    "criado": "2026-09-30"
+  },
+  {
+    "pasta": "ix7-mission-design-system",
+    "nome": "Mission IX-7 — Design System",
+    "tema": "escuro",
+    "fontes": [
+      "IBM Plex Mono",
+      "Rajdhani",
+      "Arial Narrow"
+    ],
+    "paleta": [
+      "#151410",
+      "#8bb9a4",
+      "#d8cfc2",
+      "#4b4037",
+      "#ffffff",
+      "#a08773"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 12,
+    "criado": "2026-09-24"
+  },
+  {
+    "pasta": "kage-design-system",
+    "nome": "Kage Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Onest",
+      "NotoJP",
+      "Wordmark"
+    ],
+    "paleta": [
+      "#dfe7e0",
+      "#e0231c",
+      "#05070a",
+      "#aab4ad",
+      "#ffffff",
+      "#808080",
+      "#9aa5a0",
+      "#ff5a3c"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 21,
+    "criado": "2026-09-26"
+  },
+  {
+    "pasta": "koisei-design-system",
+    "nome": "Koisei Design System",
+    "tema": "claro",
+    "fontes": [
+      "Cormorant Garamond",
+      "Noto Serif JP",
+      "Space Grotesk"
+    ],
+    "paleta": [
+      "#c4472f",
+      "#251c16",
+      "#f1e9de",
+      "#ffffff",
+      "#ede9df",
+      "#241b15",
+      "#e8b4c0",
+      "#1a130e"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 35,
+    "criado": "2026-09-30"
+  },
+  {
+    "pasta": "lando-norris-design-system",
+    "nome": "Lando Norris Design System",
+    "tema": "claro",
+    "fontes": [
+      "Brier",
+      "Mona Sans Variable",
+      "Ubuntu",
+      "Verdana"
+    ],
+    "paleta": [
+      "#d2ff00",
+      "#ffffff",
+      "#b2c73a",
+      "#282c20",
+      "#f4f4ed",
+      "#f8f8f3",
+      "#111112",
+      "#3b3c38"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 131,
+    "criado": "2026-09-25"
+  },
+  {
+    "pasta": "lumina-video-design-system",
+    "nome": "Lumina Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Inter",
+      "Instrument Serif"
+    ],
+    "paleta": [
+      "#050505",
+      "#ffffff",
+      "#fb923c",
+      "#ea580c",
+      "#0a0a0a",
+      "#f97316",
+      "#a3a3a3",
+      "#737373"
+    ],
+    "secoes": [],
+    "arquivos": 34,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "moneyincheck-design-system",
+    "nome": "Money in Check Design System",
+    "tema": "claro",
+    "fontes": [
+      "PP Editorial Old",
+      "Playfair Display",
+      "Liu Jian Mao Cao"
+    ],
+    "paleta": [
+      "#000000",
+      "#ff9900",
+      "#00ae8c",
+      "#00846a",
+      "#ffffff",
+      "#e9e9e9",
+      "#ecf6f5",
+      "#b9b9b9"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 41,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "new-era-design-system",
+    "nome": "New Era Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Onest",
+      "Inter",
+      "Assistant"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#000000",
+      "#ff4c33",
+      "#3366ff",
+      "#ffa091",
+      "#8da9fc",
+      "#030305",
+      "#a0a0a0"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 26,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "nexus-cyber-design-system",
+    "nome": "Nexus Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Geist",
+      "Plus Jakarta Sans",
+      "JetBrains Mono",
+      "Rajdhani"
+    ],
+    "paleta": [
+      "#ffab00",
+      "#000000",
+      "#ff6d00",
+      "#0f1a24",
+      "#e65100",
+      "#ffffff",
+      "#5c3a0b",
+      "#1a2a3a"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 25,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "noema-ai-studio-74-design-system",
+    "nome": "NØEMA Design System",
+    "tema": "escuro",
+    "fontes": [],
+    "paleta": [
+      "#050506",
+      "#6c63ff",
+      "#cfcec8",
+      "#7bff82",
+      "#a9a5ff",
+      "#000000",
+      "#e7e5de",
+      "#0b0b0d"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 19,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "noir-luxury-fragrance-design-system",
+    "nome": "NOIR Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Cinzel",
+      "Jost"
+    ],
+    "paleta": [
+      "#ede3d1",
+      "#e8b25a",
+      "#cfc4b0",
+      "#a8916a",
+      "#000000",
+      "#050403",
+      "#060504",
+      "#040302"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 26,
+    "criado": "2026-10-04"
+  },
+  {
+    "pasta": "oemsz26-design-system",
+    "nome": "Moveflux Design System",
+    "tema": "claro",
+    "fontes": [
+      "Inter"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#1c1917",
+      "#e7e5e4",
+      "#57534e",
+      "#f59e0b",
+      "#fef3c7",
+      "#111827",
+      "#e5e7eb"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 14,
+    "criado": "2026-09-30"
+  },
+  {
+    "pasta": "open-design-design-system",
+    "nome": "Open Design Design System",
+    "tema": "claro",
+    "fontes": [
+      "Inter Tight",
+      "Inter",
+      "Playfair Display",
+      "JetBrains Mono"
+    ],
+    "paleta": [
+      "#15140f",
+      "#ed6f5c",
+      "#ffffff",
+      "#efe7d2",
+      "#e25e4a",
+      "#d9b86f",
+      "#e9b94a",
+      "#f7f1de"
+    ],
+    "secoes": [],
+    "arquivos": 34,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "otto-cinematic-9-design-system",
+    "nome": "Otto Design System",
+    "tema": "claro",
+    "fontes": [
+      "Inter",
+      "Manrope"
+    ],
+    "paleta": [
+      "#172e2b",
+      "#fffdf7",
+      "#56625d",
+      "#3f4d48",
+      "#f3dbca",
+      "#f6df92",
+      "#c6d7b6",
+      "#f57757"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 10,
+    "criado": "2026-09-30"
+  },
+  {
+    "pasta": "sable-fashion-39-design-system",
+    "nome": "SABLE Design System",
+    "tema": "claro",
+    "fontes": [
+      "Archivo"
+    ],
+    "paleta": [
+      "#4a4741",
+      "#101010",
+      "#dcd9d3",
+      "#efede8",
+      "#e4e1dc",
+      "#1b1b1b",
+      "#5a574f",
+      "#2e2e2e"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 20,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "salvia-design-system",
+    "nome": "Sálvia Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Anton",
+      "Antique Legacy"
+    ],
+    "paleta": [
+      "#f1eadc",
+      "#b8492b",
+      "#faf5ea",
+      "#ffffff",
+      "#db6a45",
+      "#12221a",
+      "#e7decc",
+      "#1b2a21"
+    ],
+    "secoes": [
+      "components",
+      "overview"
+    ],
+    "arquivos": 115,
+    "criado": "2026-12-07"
+  },
+  {
+    "pasta": "sonic-link-design-system",
+    "nome": "Sonic.Link Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Google Sans",
+      "Inter",
+      "Google Sans Flex",
+      "Manrope"
+    ],
+    "paleta": [
+      "#6366f1",
+      "#18181b",
+      "#0a0a0a",
+      "#0f0f11",
+      "#000000",
+      "#ffffff",
+      "#a1a1aa",
+      "#71717a"
+    ],
+    "secoes": [],
+    "arquivos": 47,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "sora-design-system",
+    "nome": "SORA Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Inter",
+      "Geist"
+    ],
+    "paleta": [
+      "#ffffff",
+      "#000000",
+      "#f4f4f5",
+      "#9ca3af",
+      "#fafafa",
+      "#3b82f6",
+      "#777777",
+      "#f8fafc"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 18,
+    "criado": "2026-09-25"
+  },
+  {
+    "pasta": "spectra-design-system",
+    "nome": "Spectra Design System",
+    "tema": "claro",
+    "fontes": [
+      "Google Sans Flex",
+      "Manrope",
+      "Geist Mono",
+      "Nunito"
+    ],
+    "paleta": [
+      "#10b981",
+      "#34d399",
+      "#ffffff",
+      "#0a1814",
+      "#3f8568",
+      "#e1efe8",
+      "#96c3ad",
+      "#f2f8f6"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 56,
+    "criado": "2026-10-04"
+  },
+  {
+    "pasta": "terrasprint-ai-design-system",
+    "nome": "TerraSprint Design System",
+    "tema": "claro",
+    "fontes": [
+      "Manrope",
+      "Geist",
+      "Fraunces",
+      "Source Serif 4"
+    ],
+    "paleta": [
+      "#232427",
+      "#ffffff",
+      "#f4f5f5",
+      "#2f6844",
+      "#f7eeea",
+      "#f1ded6",
+      "#eaf0f7",
+      "#dce6f2"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 29,
+    "criado": "2026-10-04"
+  },
+  {
+    "pasta": "vesper-design-system",
+    "nome": "Vesper Design System",
+    "tema": "escuro",
+    "fontes": [
+      "Mulish",
+      "Onest",
+      "generalSans",
+      "SF Mono"
+    ],
+    "paleta": [
+      "#fdfdfd",
+      "#000000",
+      "#6cf3a3",
+      "#ffffff",
+      "#170a2b",
+      "#582eff",
+      "#4bd888",
+      "#52ffa5"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 31,
+    "criado": "2026-09-27"
+  },
+  {
+    "pasta": "void-03-modular-62-design-system",
+    "nome": "VOID/03 Design System",
+    "tema": "claro",
+    "fontes": [
+      "Inter Tight",
+      "DM Mono"
+    ],
+    "paleta": [
+      "#07080a",
+      "#ded9cf",
+      "#c7c1b6",
+      "#f3efe5",
+      "#2b2a27",
+      "#c9d7e7",
+      "#13243c",
+      "#101010"
+    ],
+    "secoes": [
+      "overview"
+    ],
+    "arquivos": 19,
+    "criado": "2026-09-30"
+  }
+]
