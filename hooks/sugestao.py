@@ -31,15 +31,17 @@ def sem_acento(texto: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn").lower()
 
 
-def main() -> None:
-    try:
-        dados = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="ignore") or "{}")
-        prompt = str(dados.get("prompt", ""))
-    except Exception:
-        return
-    if not prompt or JA_CITADO.search(prompt) or not PADRAO.search(sem_acento(prompt)):
-        return
+def deve_perguntar(prompt: str) -> bool:
+    """True quando a mensagem pede a criação de um site ou dashboard."""
+    texto = (prompt or "").strip()
+    if not texto or texto.startswith("/"):  # comando explícito: a pessoa já escolheu a ferramenta
+        return False
+    if JA_CITADO.search(texto):
+        return False
+    return bool(PADRAO.search(sem_acento(texto[:4000])))
 
+
+def saida_hook() -> dict:
     contexto = (
         "[Design Systems Evolution] Esta mensagem parece pedir a criação de um site, landing page ou dashboard. "
         "Se nesta conversa o usuário ainda não respondeu sobre isso, antes de fazer qualquer outra coisa "
@@ -47,8 +49,17 @@ def main() -> None:
         "Se ele responder que sim, use a skill design-systems-evolution:criar-site. Se responder que não, siga normalmente. "
         "Se ele já respondeu nesta conversa, não pergunte de novo e siga a escolha dele."
     )
-    saida = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": contexto}}
-    sys.stdout.write(json.dumps(saida))
+    return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": contexto}}
+
+
+def main() -> None:
+    try:
+        dados = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="ignore") or "{}")
+        prompt = str(dados.get("prompt", ""))
+    except Exception:
+        return
+    if deve_perguntar(prompt):
+        sys.stdout.write(json.dumps(saida_hook()))
 
 
 if __name__ == "__main__":

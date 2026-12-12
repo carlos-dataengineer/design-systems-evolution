@@ -32,6 +32,8 @@ python "<PLUGIN>/scripts/gerar_catalogo.py" "<REFERENCIAS>"
 ```
 No Windows, se `python` não existir ou não tiver Pillow, use `py`. O catálogo precisa do Pillow (`pip install pillow`); sem ele, o download funciona e só a coluna de tema fica com "?". Enquanto baixa, adiante o briefing (etapa 01), que não depende das referências.
 
+Se o download falhar (o script sai com código 2 quando não consegue falar com a galeria), avise o usuário em uma linha e siga com o que existir: os modelos já baixados, a coleção `<EVOLUCAO>` ou, sem nenhum dos dois, a direção de arte a partir do briefing. Código 1 quer dizer que só alguns arquivos faltaram: siga normalmente e rode o download de novo depois.
+
 **Pasta do site (`<SITE>`):** use `<pasta atual>/sites/<slug>/`. Se a pasta atual é um projeto de código onde o site ou dashboard deve morar (por exemplo, já tem `package.json` ou uma pasta `web/`), crie dentro dele no lugar que fizer sentido. Se a pasta atual for a pasta pessoal do usuário ou uma pasta do sistema, pergunte onde criar. Diga em uma linha onde o site vai ficar.
 
 ## 2. Abertura

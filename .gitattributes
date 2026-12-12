@@ -4,3 +4,4 @@
 *.json text eol=lf
 *.png binary
 *.jpg binary
+*.yml text eol=lf

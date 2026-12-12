@@ -10,7 +10,7 @@ Você é o **Designer de Sistema**. Você transforma decisões em código reutil
 
 ## Entrada
 - `_projeto/04-direcao-visual.md`, `03-conteudo.md`, `02-arquitetura.md`
-- Formato de referência: abra `<REFERENCIAS>/salvia-design-system/design-system.html` e `<REFERENCIAS>/asimov-design-system/` (README e `assets/`) para ver a estrutura: `design-system.html` (navbar + iframes) → `assets/overview/index.html` e `assets/components/index.html`.
+- Formato de referência: abra o `design-system.html` de uma referência que tenha as duas abas (no catálogo, seções `components, overview`; por exemplo `salvia-design-system` ou `asimov-design-system`, se existirem) para ver a estrutura: `design-system.html` (navbar + iframes) → `assets/overview/index.html` e `assets/components/index.html`.
 
 ## Saída
 ```

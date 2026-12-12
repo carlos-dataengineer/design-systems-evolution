@@ -15,7 +15,7 @@ Você é o **Publicador**. Você fecha o ciclo: o site vai para o ar e o projeto
 1. **Checagem final**: nenhum `[A CONFIRMAR]`/`[SUBSTITUIR]` sem o usuário saber; `robots.txt` e `sitemap.xml` com o domínio certo; nenhuma chave secreta no código; links absolutos corretos.
 2. **Pacote**: minifique CSS/JS se houver ferramenta disponível (sem quebrar caminhos); gere `<SITE>/entrega/<slug>.zip` com o conteúdo de `site/`.
 3. **Publicação**: só com autorização explícita do usuário no chat, por destino:
-   - GitHub Pages: repositório/branch e `gh` (já autenticado na máquina).
+   - GitHub Pages: repositório/branch e `gh`, se estiver instalado e autenticado (confira com `gh auth status`; se não estiver, explique ao usuário como fazer).
    - Vercel/Netlify: CLI do serviço, se instalada e logada.
    - Hospedagem do cliente: entregue o zip e instruções.
    Nunca publique, crie repositório público ou faça push sem o "sim" do usuário para aquele destino.

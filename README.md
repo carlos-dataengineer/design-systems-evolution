@@ -1,5 +1,7 @@
 # Design Systems Evolution
 
+[![Testes](https://github.com/carlos-dataengineer/design-systems-evolution/actions/workflows/testes.yml/badge.svg)](https://github.com/carlos-dataengineer/design-systems-evolution/actions/workflows/testes.yml)
+
 Uma equipe de agentes para o Claude Code que monta sites e dashboards completos, do briefing até a publicação, usando como base uma coleção de design systems de referência.
 
 Eu criei este projeto porque cansei de pedir "faz um site bonito" para uma IA e receber sempre a mesma landing page genérica. O que faz um site parecer profissional é ter um ponto de partida visual forte e passar por várias mãos: alguém que entende o negócio, alguém que escreve, alguém que desenha, alguém que programa e alguém que revisa. Então separei cada uma dessas funções em um agente e dei a todos a mesma biblioteca de referências para consultar.
@@ -111,11 +113,14 @@ Os modelos não vêm dentro do plugin porque não são meus. Eles ficam na pasta
 
 ### Atualizar e desinstalar
 
-Quando eu publicar uma versão nova, atualize pelo menu `/plugin` ou com:
+Quando eu publicar uma versão nova, atualize pelo menu `/plugin` ou pelo terminal, em dois passos (o primeiro busca a lista nova, o segundo instala):
 
+```bash
+claude plugin marketplace update design-systems-evolution
+claude plugin update design-systems-evolution@design-systems-evolution
 ```
-/plugin marketplace update design-systems-evolution
-```
+
+O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
 
 Para desligar sem remover, use o menu `/plugin`.
 
@@ -171,6 +176,7 @@ agents/           os 13 agentes especialistas
 skills/           criar-site (diretor) e atualizar-referencias
 hooks/            detector de pedidos de site e dashboard
 scripts/          download das referências e geração do catálogo
+tests/            testes automáticos (rodam no GitHub a cada envio)
 templates/        modelos de briefing e de controle de andamento
 docs/             fluxo detalhado, critérios de qualidade e imagens
 ```

@@ -2,8 +2,10 @@
 fontes, paleta principal e seções, para os agentes escolherem referências rápido.
 
 Uso:
-    python scripts/gerar_catalogo.py <pasta>
+    python scripts/gerar_catalogo.py <pasta> [--referencia | --evolucao]
 A pasta é a Referência/ ou a Evolução/ (no plugin, dentro de ${CLAUDE_PLUGIN_DATA}).
+Sem a opção, o tipo é deduzido pelo nome da pasta. O Pillow é opcional: sem ele,
+o tema (claro/escuro) aparece como "?".
 Só lê arquivos (HTML/CSS/JS como texto e a prévia JPG); não executa nada das referências.
 """
 import html as html_lib
@@ -44,7 +46,9 @@ def tema(previa: Path) -> str:
     try:
         from PIL import Image
         with Image.open(longo(previa)) as im:
-            px = list(im.convert("L").resize((32, 20)).get_flattened_data())
+            peq = im.convert("L").resize((32, 20))
+            ler = getattr(peq, "get_flattened_data", None) or peq.getdata  # Pillow novo ou antigo
+            px = list(ler())
         return "escuro" if sum(px) / len(px) / 255 < 0.5 else "claro"
     except Exception:
         return "?"
@@ -113,12 +117,14 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:
 <script>
 const D=__DADOS__;let tema=new URLSearchParams(location.search).get('tema')||'',q='';
 const g=document.getElementById('g');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'transparent';
 function render(){const l=D.filter(d=>(!tema||d.tema===tema)&&(!q||JSON.stringify(d).toLowerCase().includes(q)));
 document.getElementById('n').textContent=l.length+' de '+D.length;
-g.innerHTML=l.map(d=>`<div class="card"><a class="img" href="${d.pasta}/design-system.html" target="_blank" style="background-image:url('${d.pasta}/assets/preview.jpg')"></a>
-<div class="body"><div class="nome">${d.nome}</div><div class="meta">${d.tema} · ${d.fontes.join(', ')||'-'}</div>
-<div class="cores">${d.paleta.slice(0,8).map(c=>`<span title="${c}" style="background:${c}"></span>`).join('')}</div>
-<div class="pasta">${d.pasta}</div></div></div>`).join('');}
+g.innerHTML=l.map(d=>{const p=encodeURIComponent(d.pasta);return `<div class="card"><a class="img" href="${p}/design-system.html" target="_blank" rel="noopener" style="background-image:url('${p}/assets/preview.jpg')"></a>
+<div class="body"><div class="nome">${esc(d.nome)}</div><div class="meta">${esc(d.tema)} · ${esc(d.fontes.join(', ')||'-')}</div>
+<div class="cores">${d.paleta.slice(0,8).map(c=>`<span title="${esc(c)}" style="background:${cor(c)}"></span>`).join('')}</div>
+<div class="pasta">${esc(d.pasta)}</div></div></div>`}).join('')||'<p>Nenhum design system encontrado.</p>';}
 document.getElementById('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
 document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tema));
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tema=b.dataset.t;document.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
@@ -127,13 +133,24 @@ render();
 """
 
 
-def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
-    pasta_alvo = Path(sys.argv[1] if len(sys.argv) > 1 else "Referência").expanduser().resolve()
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    args = [a for a in argv if not a.startswith("--")]
+    pasta_alvo = Path(args[0] if args else "Referência").expanduser().resolve()
     pasta_alvo.mkdir(parents=True, exist_ok=True)
-    origem = "Referência" if pasta_alvo.name.lower().startswith("refer") else "Evolução"
+    if "--evolucao" in argv:
+        origem = "Evolução"
+    elif "--referencia" in argv:
+        origem = "Referência"
+    else:
+        origem = "Referência" if pasta_alvo.name.lower().startswith("refer") else "Evolução"
     arq_cat = pasta_alvo / "catalogo.json"
-    cat = {c["pasta"]: c for c in json.loads(arq_cat.read_text(encoding="utf-8"))} if arq_cat.exists() else {}
+    try:
+        cat = {c["pasta"]: c for c in json.loads(arq_cat.read_text(encoding="utf-8"))} if arq_cat.exists() else {}
+    except (ValueError, KeyError, TypeError):
+        cat = {}  # catálogo antigo corrompido: segue sem as datas
     fichas = []
     for pasta in sorted(p for p in pasta_alvo.iterdir() if p.is_dir() and (p / "design-system.html").exists()):
         txt = ler_textos(pasta)
@@ -169,8 +186,9 @@ def main() -> None:
     ]
     for f in fichas:
         cores = " ".join(f"`{c}`" for c in f["paleta"][:6])
+        nome = f["nome"].replace("|", "/").replace("[", "(").replace("]", ")")
         linhas.append(
-            f"| [{f['nome']}]({f['pasta']}/design-system.html) | {f['tema']} | "
+            f"| [{nome}]({f['pasta']}/design-system.html) | {f['tema']} | "
             f"{', '.join(f['fontes']) or '-'} | {cores} | {', '.join(f['secoes']) or '-'} | "
             f"[ver]({f['pasta']}/assets/preview.jpg) |"
         )
@@ -179,7 +197,8 @@ def main() -> None:
     (pasta_alvo / "galeria.html").write_text(
         GALERIA.replace("__TITULO__", titulo_pag).replace("__DADOS__", dados), encoding="utf-8")
     print(f"{origem}: CATALOGO.md e galeria.html com {len(fichas)} design systems")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

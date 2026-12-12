@@ -12,11 +12,14 @@ claude plugin marketplace add ./design-systems-evolution
 claude plugin install design-systems-evolution@design-systems-evolution
 ```
 
-Antes de abrir um pull request, rode a validação:
+Antes de abrir um pull request, rode a validação e os testes:
 
 ```bash
 claude plugin validate .
+python -m unittest discover -s tests -v
 ```
+
+Os testes não usam internet nem dependências externas (o Pillow é opcional) e cobrem o detector de pedidos, o download e o catálogo com uma galeria falsa, e a consistência entre manifestos, agentes, skills e hooks. Eles também rodam no GitHub Actions em Windows, macOS e Linux a cada envio.
 
 Se você já tinha o plugin instalado pelo GitHub, desinstale antes para não ter dois iguais.
 
@@ -31,6 +34,8 @@ Se você já tinha o plugin instalado pelo GitHub, desinstale antes para não te
 | `hooks/` | `hooks.json` registra o hook `UserPromptSubmit`; `sugestao.sh` chama `sugestao.py`, que detecta pedidos de site ou dashboard |
 | `scripts/` | `baixar_referencias.py <destino>` e `gerar_catalogo.py <pasta>` |
 | `templates/`, `docs/` | modelos de briefing e estado, fluxo e critérios de qualidade |
+| `tests/` | testes automáticos com `unittest` |
+| `.github/workflows/` | CI que roda os testes em três sistemas e duas versões do Python |
 
 A pasta de dados (`${CLAUDE_PLUGIN_DATA}`, normalmente `~/.claude/plugins/data/design-systems-evolution-design-systems-evolution/`) guarda `Referência/`, `Evolução/` e `REGISTRO.md`. Ela sobrevive às atualizações do plugin e só some numa desinstalação sem `--keep-data`. Para trocar entre a instalação local e a do GitHub sem perder nada, desinstale com `--keep-data`.
 
@@ -38,5 +43,5 @@ A pasta de dados (`${CLAUDE_PLUGIN_DATA}`, normalmente `~/.claude/plugins/data/d
 
 - Nada de material de terceiros no repositório. Os modelos de referência são baixados no computador de cada pessoa.
 - O detector precisa ser rápido e nunca pode bloquear a mensagem: qualquer erro termina em silêncio.
-- Ao mudar um agente ou uma skill, suba a versão em `plugin.json` e em `marketplace.json`.
+- Ao mudar um agente ou uma skill, suba a versão em `plugin.json` e em `marketplace.json` (os testes conferem que são iguais) e registre a mudança no `CHANGELOG.md`.
 - Textos em português do Brasil, diretos, sem travessão.
