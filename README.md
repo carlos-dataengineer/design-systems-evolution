@@ -117,9 +117,15 @@ Quando eu publicar uma versão nova, atualize pelo menu `/plugin` ou com:
 /plugin marketplace update design-systems-evolution
 ```
 
-Para desligar sem remover, use o menu `/plugin`. Para remover, `/plugin uninstall design-systems-evolution`.
+Para desligar sem remover, use o menu `/plugin`.
 
-> Desinstalar apaga a pasta de dados, inclusive a sua coleção `Evolução`. Se quiser guardar os design systems que você criou, copie essa pasta antes.
+Para remover e manter a biblioteca de referências e a sua coleção `Evolução` (assim, se você reinstalar, nada precisa ser baixado de novo):
+
+```bash
+claude plugin uninstall design-systems-evolution@design-systems-evolution --keep-data
+```
+
+Sem o `--keep-data`, a desinstalação apaga também a pasta de dados, inclusive os design systems que você criou.
 
 ## Como usar
 

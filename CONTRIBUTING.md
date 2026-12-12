@@ -32,7 +32,7 @@ Se você já tinha o plugin instalado pelo GitHub, desinstale antes para não te
 | `scripts/` | `baixar_referencias.py <destino>` e `gerar_catalogo.py <pasta>` |
 | `templates/`, `docs/` | modelos de briefing e estado, fluxo e critérios de qualidade |
 
-A pasta de dados (`${CLAUDE_PLUGIN_DATA}`, normalmente `~/.claude/plugins/data/design-systems-evolution-design-systems-evolution/`) guarda `Referência/`, `Evolução/` e `REGISTRO.md`. Ela sobrevive às atualizações do plugin e só some na desinstalação.
+A pasta de dados (`${CLAUDE_PLUGIN_DATA}`, normalmente `~/.claude/plugins/data/design-systems-evolution-design-systems-evolution/`) guarda `Referência/`, `Evolução/` e `REGISTRO.md`. Ela sobrevive às atualizações do plugin e só some numa desinstalação sem `--keep-data`. Para trocar entre a instalação local e a do GitHub sem perder nada, desinstale com `--keep-data`.
 
 ## Regras
 
