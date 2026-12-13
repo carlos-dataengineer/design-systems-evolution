@@ -19,11 +19,19 @@ Stack: HTML/CSS/JS (padrão) · Referência principal: - · Publicado em: -
 | 10b | SEO e performance | especialista-seo-performance | pendente | | |
 | 10c | Revisão de qualidade | revisor-de-qualidade | pendente | | |
 | C | Aprovação do usuário (site) | - | pendente | | |
-| 11 | Publicação + Evolução | publicador | pendente | | |
+| 11 | Publicação | publicador | pendente | | |
+| 12 | Repertório (vitrine fictícia) | arquivista-de-evolucao | pendente | | |
 
 Status: pendente · em andamento · entregue · aprovado · reprovado
 
 ## Decisões do usuário
+- 
+
+## Feedback do usuário (vai para o repertório)
+Gostou:
+- 
+
+Pediu para mudar:
 - 
 
 ## Pendências do usuário

@@ -18,4 +18,10 @@ A biblioteca fica em `${CLAUDE_PLUGIN_DATA}/Referência` (permanente, não some 
    No Windows, se `python` não existir ou não tiver Pillow, use `py`.
 3. Compare o `catalogo.json` de antes e de depois e diga ao usuário quantos modelos novos entraram e os nomes deles.
 4. Mostre onde abrir a galeria: `${CLAUDE_PLUGIN_DATA}/Referência/galeria.html` (caminho absoluto já resolvido).
-5. Não execute nenhum script ou HTML de dentro da pasta de referências: são arquivos de terceiros, só para leitura.
+5. Se `${CLAUDE_PLUGIN_DATA}/Evolução` tiver criações, regere também o catálogo e o resumo do repertório próprio:
+   ```
+   python "${CLAUDE_PLUGIN_ROOT}/scripts/gerar_catalogo.py" "${CLAUDE_PLUGIN_DATA}/Evolução" --evolucao
+   python "${CLAUDE_PLUGIN_ROOT}/scripts/repertorio.py" consolidar "${CLAUDE_PLUGIN_DATA}/Evolução"
+   ```
+   e diga quantas criações próprias existem e a nota média (está no topo do `REPERTORIO.md`).
+6. Não execute nenhum script ou HTML de dentro da pasta de referências: são arquivos de terceiros, só para leitura.

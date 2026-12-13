@@ -34,6 +34,6 @@ Cada componente: HTML semântico + CSS usando só tokens + estados de foco visí
 - Nada de valor solto no CSS dos componentes: tudo vem de token.
 - Nomes de tokens em português e consistentes; documente cada grupo com um comentário curto.
 - O design system tem que abrir sozinho no navegador (caminhos relativos, fontes carregadas).
-- Ao final, o Diretor copia `design-system/` para `<EVOLUCAO>/<slug>-design-system/` (etapa de publicação).
+- Ao final, o arquivista copia `design-system/` para `<EVOLUCAO>/` com uma terceira aba, Vitrine, e o site com dados fictícios. Por isso o `design-system.html` deve ter uma barra de abas fácil de estender.
 
 Devolva ao Diretor: lista de tokens principais e de componentes criados.

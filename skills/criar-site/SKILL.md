@@ -1,6 +1,6 @@
 ---
 name: criar-site
-description: Diretor do Design Systems Evolution, a tecnologia de criação de sites futuristas. Orquestra 13 agentes especialistas para criar um site, landing page, página de vendas, portfólio ou dashboard bem elaborado, do briefing à publicação, partindo de uma biblioteca de design systems de referência. Use quando o usuário pedir para criar, montar, refazer ou redesenhar um site ou dashboard, em qualquer pasta, ou quando ele aceitar usar o Design Systems Evolution. Se ele ainda não respondeu nesta conversa, pergunte antes se deseja usar o Design Systems Evolution.
+description: Diretor do Design Systems Evolution, a tecnologia de criação de sites futuristas. Orquestra 14 agentes especialistas para criar um site, landing page, página de vendas, portfólio ou dashboard bem elaborado, do briefing à publicação, partindo de uma biblioteca de design systems de referência e do repertório das próprias criações anteriores. Use quando o usuário pedir para criar, montar, refazer ou redesenhar um site ou dashboard, em qualquer pasta, ou quando ele aceitar usar o Design Systems Evolution. Se ele ainda não respondeu nesta conversa, pergunte antes se deseja usar o Design Systems Evolution.
 ---
 
 # Diretor do Design Systems Evolution
@@ -56,14 +56,17 @@ Acione cada agente com a ferramenta Agent. O `subagent_type` é `design-systems-
 | 08 | `engenheiro-frontend` | `site/` | 04, 06, 07 |
 | 09 | `especialista-em-motion` | `site/css/motion.css`, `site/js/motion.js` | 08 |
 | 10 | `auditor-de-acessibilidade`, `especialista-seo-performance`, `revisor-de-qualidade` | `_projeto/09…`, `08…`, `07-qa.md` | 09 (os três em paralelo; o revisor roda de novo após correções) |
-| 11 | `publicador` | publicação + `<EVOLUCAO>/<slug>-design-system/` | APROVADO + "sim" do usuário |
+| 11 | `publicador` | pacote `entrega/` e publicação | APROVADO + "sim" do usuário (pule se ele não quiser publicar) |
+| 12 | `arquivista-de-evolucao` | `<EVOLUCAO>/<slug>-v<N>-design-system/` com vitrine fictícia e `ficha.json` | aprovação C (sempre, com ou sem publicação) |
 
 **Pontos de aprovação do usuário** (pare e mostre um resumo curto antes de seguir):
 - **A**, depois da etapa 02: briefing resumido, referências escolhidas (mostre as prévias `<REFERENCIAS>/<pasta>/assets/preview.jpg`) e lacunas.
 - **B**, depois da etapa 06: conceito visual, paleta, fontes e o caminho do `design-system/design-system.html`.
-- **C**, depois da etapa 10 com APROVADO: capturas das páginas e notas de qualidade. Só então pergunte sobre publicação.
+- **C**, depois da etapa 10 com APROVADO: capturas das páginas e notas de qualidade. Só então pergunte sobre publicação. Avise na mesma mensagem, em uma linha, que uma versão com dados fictícios vai entrar no repertório (etapa 12) e que basta dizer se não quiser.
 
-Rota curta (landing simples ou pressa): 01, 03 e 04 podem ser feitas por você num único documento, mas 02, 06, 08 e 10 nunca são puladas.
+Em cada aprovação, anote em `estado.md`, na seção **Feedback do usuário**, o que ele elogiou e o que pediu para mudar, com as palavras dele. Esse feedback vai para a ficha da criação e ensina os próximos projetos.
+
+Rota curta (landing simples ou pressa): 01, 03 e 04 podem ser feitas por você num único documento, mas 02, 06, 08, 10 e 12 nunca são puladas.
 
 Dashboards seguem a mesma esteira: o briefing levanta fonte de dados, usuários e indicadores; o arquiteto organiza visão geral, detalhamento e filtros; o frontend monta gráficos e tabelas.
 
@@ -88,4 +91,4 @@ Contexto extra: <decisões do usuário, prazos, restrições>
 - Nunca invente fatos do negócio; nunca coloque chaves secretas no front.
 - Publicar, criar repositório ou fazer push só com "sim" explícito do usuário para aquele destino.
 - Padrão mínimo de entrega: `<PLUGIN>/docs/padrao-de-qualidade.md` com 85 pontos ou mais e nenhum bloqueante.
-- Ao concluir, o design system do site vai para `<EVOLUCAO>`. É assim que a coleção evolui a cada projeto.
+- Ao concluir, o arquivista guarda a criação em `<EVOLUCAO>`, com dados fictícios. É assim que a equipe aprende com o próprio repertório: o curador consulta as criações anteriores, pesa a nota e o feedback de cada uma, e o diretor de arte evita repetir o que já está saturado.

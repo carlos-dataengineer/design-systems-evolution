@@ -8,7 +8,7 @@ Eu criei este projeto porque cansei de pedir "faz um site bonito" para uma IA e 
 
 Funciona como um plugin do Claude Code. Você instala uma vez e esquece: em qualquer pasta, sempre que pedir um site ou um dashboard, o Claude pergunta se você quer usar o Design Systems Evolution antes de começar.
 
-Cada site entregue deixa um design system novo na coleção `Evolução`. Com o tempo, a biblioteca cresce e os próximos projetos ficam com mais opções de referência. Daí o nome.
+E ele aprende com o que faz. Cada site ou dashboard entregue vira uma referência nova, com os dados do cliente trocados por dados fictícios, e entra no repertório junto com a nota que recebeu na revisão, o que você aprovou, o que pediu para mudar e as lições do projeto. No próximo pedido, a equipe consulta esse repertório antes de começar. Daí o nome.
 
 ![Galeria de referências, temas escuros](docs/img/galeria-escuro.jpg)
 
@@ -20,35 +20,11 @@ Cada site entregue deixa um design system novo na coleção `Evolução`. Com o 
 
 Você descreve o site que quer. Um agente diretor organiza o trabalho e chama os especialistas na ordem certa. Cada um lê o que os anteriores produziram, faz a sua parte e salva o resultado em arquivo, então nada se perde entre uma etapa e outra.
 
-O processo para em três momentos para você aprovar antes de seguir: depois do briefing e da escolha das referências, depois da definição visual e com o site pronto.
+O processo para em três momentos para você aprovar antes de seguir: depois do briefing e da escolha das referências, depois da definição visual e com o site pronto. No fim, a criação entra no repertório e o ciclo recomeça mais rico.
 
-```mermaid
-flowchart TD
-    A([Você pede um site<br/>ou dashboard]) --> Q{Usar o Design<br/>Systems Evolution?}
-    Q -- não --> N([Claude segue normal])
-    Q -- sim --> D{{Diretor}}
-    D --> B[Briefing]
-    B --> R[Escolha das referências<br/>biblioteca + Evolução]
-    R --> OK1([Você aprova])
-    OK1 --> IA[Arquitetura do site]
-    IA --> T[Textos]
-    T --> DA[Direção de arte]
-    DA --> DS[Design system]
-    DA --> MI[Imagens e ícones]
-    DS --> OK2([Você aprova])
-    OK2 --> FE[Código do site]
-    MI --> FE
-    FE --> MO[Animações]
-    MO --> AC[Acessibilidade]
-    MO --> SEO[SEO e velocidade]
-    AC --> QA[Revisão final]
-    SEO --> QA
-    QA -- precisa ajustar --> D
-    QA -- aprovado --> OK3([Você aprova])
-    OK3 --> P[Publicação]
-    P --> EV[(Evolução<br/>novo design system)]
-    EV -. vira referência .-> R
-```
+![Fluxo completo do Design Systems Evolution](docs/img/fluxo-completo.svg)
+
+<sub>O mesmo fluxo em texto, com os arquivos que cada agente lê e escreve, está em [docs/fluxo.md](docs/fluxo.md).</sub>
 
 ## A equipe
 
@@ -67,9 +43,36 @@ flowchart TD
 | 10 | `auditor-de-acessibilidade` | Confere contraste, teclado, leitores de tela e formulários (WCAG 2.2 AA) |
 | 10 | `especialista-seo-performance` | Cuida de metadados, dados estruturados e velocidade de carregamento |
 | 10 | `revisor-de-qualidade` | Abre o site no navegador em 4 tamanhos de tela, testa tudo e dá uma nota de 0 a 100 |
-| 11 | `publicador` | Prepara a entrega, publica (só com a sua autorização) e guarda o design system na coleção `Evolução` |
+| 11 | `publicador` | Prepara a entrega e publica, só com a sua autorização |
+| 12 | `arquivista-de-evolucao` | Guarda a criação no repertório com dados fictícios, a ficha do projeto e as lições aprendidas |
 
 Um site só é considerado pronto com nota 85 ou mais e nenhum problema grave. Os critérios estão em [docs/padrao-de-qualidade.md](docs/padrao-de-qualidade.md).
+
+## Ele aprende com o próprio repertório
+
+Aprendizado aqui não quer dizer treinar um modelo. É memória organizada: tudo que a equipe cria fica guardado de um jeito que os próximos projetos conseguem consultar, comparar e evitar repetir.
+
+Ao final de cada projeto, o arquivista monta uma peça de acervo na pasta `Evolução`:
+
+- **Vitrine:** o site inteiro com marca, contatos, depoimentos, preços e fotos trocados por versões fictícias. Um script confere que não sobrou nenhum e-mail, telefone, CPF, CNPJ, chave ou nome real antes de aceitar.
+- **Design system:** no mesmo formato das referências, com uma terceira aba para abrir a vitrine.
+- **Ficha:** o "DNA" da criação, com tipo, nicho, atmosfera, cores, fontes, assinaturas visuais, técnicas, nota da revisão, o que você elogiou, o que pediu para mudar e as lições do projeto.
+
+No pedido seguinte, o curador recebe uma lista das criações anteriores ordenadas por semelhança com o briefing, pesando a nota e a sua aprovação. As boas viram ponto de partida, e as lições ("vídeo no topo deixou o celular lento") passam a valer para todos. Para cada site continuar único, o diretor de arte recebe também o que já está saturado nas últimas criações e precisa mudar pelo menos dois destes pontos em relação às mais parecidas: cor principal, fontes, assinaturas visuais e composição do topo. E sempre entra pelo menos uma referência de fora, para a equipe não ficar se copiando.
+
+O resumo de tudo isso fica em `Evolução/REPERTORIO.md`: quantas criações, nota média, o que mais aparece, o que está saturado e as lições que mais se repetem.
+
+## Roda bem em qualquer aparelho
+
+Muitos modelos de referência usam 3D em tempo real, vídeo e desfoque de vidro. Num computador sem placa de vídeo, isso trava e faz a tela piscar. Os sites criados aqui não podem ter esse problema, então todos saem com um modo adaptativo:
+
+- Ao abrir, o site estima a força do aparelho (memória, processador, placa de vídeo e conexão) e mede a fluidez real nos primeiros segundos.
+- Ele escolhe um de três níveis: **alto** (todos os efeitos), **médio** (sem 3D nem vídeo de fundo) ou **leve** (só o essencial). Se o aparelho engasgar, o nível desce sozinho.
+- A identidade é a mesma nos três: mesmas cores, fontes, layout e textos. Cada efeito caro tem uma versão leve com a mesma composição, como uma imagem no lugar do 3D ou cor sólida no lugar do vidro.
+- Animações pausam fora da tela e com a aba escondida, e respeitam quem pediu menos movimento no sistema.
+- Para testar, abra qualquer site criado com `?desempenho=leve`, `?desempenho=medio` ou `?desempenho=alto` no fim do endereço.
+
+A revisão reprova o site que trava, pisca ou perde conteúdo no nível leve ou com o processador quatro vezes mais lento.
 
 ## Instalação
 
@@ -108,7 +111,7 @@ Os modelos não vêm dentro do plugin porque não são meus. Eles ficam na pasta
 ```
 ~/.claude/plugins/data/design-systems-evolution-design-systems-evolution/
   Referência/   biblioteca de modelos, CATALOGO.md e galeria.html
-  Evolução/     design systems dos sites que você já entregou
+  Evolução/     o seu repertório: cada criação com vitrine fictícia, ficha e lições
 ```
 
 ### Atualizar e desinstalar
@@ -166,18 +169,20 @@ sites/navalha/
 
 ### Ver e atualizar as referências
 
-Abra `galeria.html` na pasta `Referência` (caminho acima) para ver todos os modelos, filtrar por tema claro ou escuro e buscar por nome, fonte ou cor. Quando a galeria original publicar modelos novos, rode `/design-systems-evolution:atualizar-referencias`. Ele baixa só o que falta.
+Abra `galeria.html` na pasta `Referência` (caminho acima) para ver todos os modelos, filtrar por tema claro ou escuro e buscar por nome, fonte ou cor. Cada modelo tem uma etiqueta de peso: **leve**, **médio** ou **pesado**. Os pesados usam 3D, vídeo ou muitos arquivos, então a imagem deles abre só a prévia; o link "abrir ao vivo" fica à parte, para quando o computador aguentar. O filtro "Leves" mostra só os que abrem bem em qualquer máquina.
+
+A pasta `Evolução` tem a sua própria `galeria.html`, com a nota, o tipo e o nicho de cada criação e um link direto para a vitrine. Quando a galeria original publicar modelos novos, rode `/design-systems-evolution:atualizar-referencias`. Ele baixa só o que falta.
 
 ## Estrutura do repositório
 
 ```
 .claude-plugin/   manifesto do plugin, marketplace e ícone
-agents/           os 13 agentes especialistas
+agents/           os 14 agentes especialistas
 skills/           criar-site (diretor) e atualizar-referencias
 hooks/            detector de pedidos de site e dashboard
-scripts/          download das referências e geração do catálogo
+scripts/          download das referências, catálogo, repertório e diagrama
 tests/            testes automáticos (rodam no GitHub a cada envio)
-templates/        modelos de briefing e de controle de andamento
+templates/        briefing, controle de andamento e o modo adaptativo dos sites
 docs/             fluxo detalhado, critérios de qualidade e imagens
 ```
 
@@ -188,6 +193,7 @@ O passo a passo de cada etapa, com os arquivos que cada agente lê e escreve, es
 - As referências servem de base para estrutura, ritmo e acabamento. Logos, textos, fotos e fontes pagas dos modelos nunca vão para os sites criados.
 - Nenhum agente inventa informação sobre o negócio. Depoimento, número ou prêmio que você não forneceu fica marcado como `[A CONFIRMAR]`.
 - Nada é publicado, nenhum repositório é criado e nenhum push é feito sem você autorizar.
+- Nenhum dado real de cliente vai para o repertório. Se você não quiser guardar um projeto, é só dizer na última aprovação.
 
 ## Licença
 

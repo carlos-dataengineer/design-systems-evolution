@@ -37,8 +37,8 @@ class TestManifestos(unittest.TestCase):
 class TestAgentes(unittest.TestCase):
     AGENTES = sorted((RAIZ / "agents").glob("*.md"))
 
-    def test_sao_13_com_nome_e_descricao(self):
-        self.assertEqual(len(self.AGENTES), 13)
+    def test_sao_14_com_nome_e_descricao(self):
+        self.assertEqual(len(self.AGENTES), 14)
         for a in self.AGENTES:
             with self.subTest(agente=a.name):
                 fm = frontmatter(a)

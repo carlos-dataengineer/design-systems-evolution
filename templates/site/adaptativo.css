@@ -1,0 +1,48 @@
+/*
+ * Desempenho adaptativo: regras que acompanham adaptativo.js.
+ * Importe depois dos tokens e antes de motion.css.
+ *
+ * Princípio: os três níveis têm a MESMA identidade (cores, fontes, layout, textos).
+ * O que muda é o custo dos efeitos. Todo efeito caro precisa de um equivalente leve:
+ *   3D/WebGL       → imagem estática ou gradiente com a mesma composição
+ *   vídeo de fundo → imagem do primeiro quadro (atributo poster)
+ *   vidro (blur)   → fundo sólido semitransparente com a mesma cor
+ *   parallax       → imagem parada
+ *   partículas     → textura estática
+ *
+ * Marque os elementos assim:
+ *   class="so-alto"      aparece só no nível alto (canvas 3D, vídeo de fundo)
+ *   class="sem-alto"     aparece nos níveis médio e leve (o equivalente estático)
+ *   class="vidro"        usa backdrop-filter; vira fundo sólido no leve
+ *   data-anima           animação contínua; pausa fora da tela
+ */
+
+/* Equivalentes estáticos escondidos quando o efeito caro está ativo */
+[data-desempenho="alto"] .sem-alto { display: none !important; }
+[data-desempenho="medio"] .so-alto,
+[data-desempenho="leve"] .so-alto { display: none !important; }
+
+/* Vidro: no leve, troca o desfoque por cor sólida */
+.vidro { background: var(--vidro-fundo, rgba(20, 20, 28, .55)); -webkit-backdrop-filter: blur(var(--vidro-blur, 16px)); backdrop-filter: blur(var(--vidro-blur, 16px)); }
+[data-desempenho="medio"] .vidro { --vidro-blur: 8px; }
+[data-desempenho="leve"] .vidro { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--vidro-solido, rgba(20, 20, 28, .92)); }
+
+/* Leve: sem sombras pesadas, filtros e animações contínuas */
+[data-desempenho="leve"] [data-anima],
+[data-desempenho="leve"] [data-anima] * { animation: none !important; }
+[data-desempenho="leve"] .sombra-pesada { box-shadow: var(--sombra-1, 0 1px 3px rgba(0, 0, 0, .2)) !important; }
+[data-desempenho="leve"] .filtro { filter: none !important; }
+[data-desempenho="leve"] { scroll-behavior: auto; }
+
+/* Pausas: aba escondida e elementos fora da tela */
+.pausado *, .pausado *::before, .pausado *::after,
+.fora-da-tela, .fora-da-tela *, .fora-da-tela::before, .fora-da-tela::after { animation-play-state: paused !important; }
+
+/* Menos movimento pedido pelo sistema */
+[data-movimento="reduzido"] *, [data-movimento="reduzido"] *::before, [data-movimento="reduzido"] *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; scroll-behavior: auto !important;
+}
+
+/* Seções longas só são desenhadas quando chegam perto da tela */
+.secao-longa { content-visibility: auto; contain-intrinsic-size: auto 900px; }

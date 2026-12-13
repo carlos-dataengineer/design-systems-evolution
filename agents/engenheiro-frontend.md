@@ -23,6 +23,17 @@ HTML + CSS + JS puro, sem build, estrutura:
 ```
 Dashboards: gráficos com Apache ECharts ou Chart.js (carregados com `defer`), dados lidos de JSON/CSV/API conforme o briefing, tabelas com ordenação e filtro, números formatados em pt-BR (`Intl.NumberFormat`), estados de carregando, vazio e erro. Dados de exemplo ficam em `site/data/` e marcados como fictícios.
 
+## Desempenho adaptativo (obrigatório)
+O site precisa rodar liso em qualquer aparelho, do celular simples ao computador sem placa de vídeo, sem perder a identidade visual.
+- Coloque o conteúdo de `<PLUGIN>/templates/site/adaptativo.js` **inline** no `<head>`, antes do CSS, e copie `<PLUGIN>/templates/site/adaptativo.css` para `site/css/`. Veja o uso em `<PLUGIN>/templates/site/exemplo-adaptativo.html`.
+- Três níveis no `<html>`: `data-desempenho="alto | medio | leve"`. O script estima pelo aparelho e pela rede, mede a fluidez real nos primeiros segundos e desce o nível se houver engasgo.
+- Todo efeito caro tem um equivalente leve com a mesma composição: 3D/WebGL → imagem ou gradiente (`.so-alto` / `.sem-alto`); vídeo de fundo → `poster`; vidro → `.vidro` (vira cor sólida no leve); parallax e partículas só com `desempenho.permite(...)`.
+- Canvas e WebGL usam `desempenho.dpr()`, param em `desempenho.aoMudar` e não iniciam fora da tela. Animações contínuas levam `data-anima` (pausam fora da tela e com a aba escondida).
+- Nada de `background-attachment: fixed`, nada de vários `backdrop-filter` empilhados, `will-change` só durante a animação.
+- Seções longas com `.secao-longa` (`content-visibility`). Imagens com `srcset`/`sizes`, para cada tela baixar só o tamanho que precisa.
+- Layout fluido: unidades relativas, `clamp()`, `min()`/`max()`, grid com `auto-fit`, `dvh` em vez de `vh` no celular, áreas de toque de 44px, e `@media (hover: hover)` para efeitos de hover.
+- Dashboards: gráficos em canvas com `devicePixelRatio` limitado por `desempenho.dpr()`; animação dos gráficos desligada no leve; séries longas reduzidas (ex.: `sampling: 'lttb'` no ECharts); tabelas grandes paginadas ou virtualizadas a partir de 200 linhas; redimensionamento com `ResizeObserver` e espera de 150 ms; atualização automática pausada com a aba escondida.
+
 Use Astro, Next.js ou outro framework **só** se o briefing pedir (CMS, muitas páginas, blog, loja). Registre a escolha em `_projeto/estado.md`.
 
 ## Regras de implementação
@@ -36,6 +47,6 @@ Use Astro, Next.js ou outro framework **só** se o briefing pedir (CMS, muitas p
 - Breakpoints conferidos: 360, 768, 1024, 1280, 1440, 1920.
 
 ## Verificação antes de devolver
-Abra o site no navegador (servindo a pasta com `python -m http.server`), confira cada seção nos breakpoints, o console sem erros e todos os links funcionando. Se algo da direção visual não couber, ajuste e explique.
+Abra o site no navegador (servindo a pasta com `python -m http.server`), confira cada seção nos breakpoints, o console sem erros e todos os links funcionando. Abra também com `?desempenho=leve` e `?desempenho=medio`: o site tem de continuar bonito, legível e completo. Se algo da direção visual não couber, ajuste e explique.
 
 Devolva ao Diretor: páginas implementadas, como abrir localmente e desvios da direção visual (se houver).

@@ -1,7 +1,7 @@
 {
   "name": "design-systems-evolution",
-  "version": "1.1.0",
-  "description": "Equipe de 13 agentes que cria sites e dashboards completos, do briefing à publicação, a partir de uma biblioteca de design systems de referência. Pergunta antes de entrar em ação sempre que você pede um site ou dashboard.",
+  "version": "1.2.0",
+  "description": "Equipe de 14 agentes que cria sites e dashboards completos, do briefing à publicação, a partir de uma biblioteca de design systems de referência e do repertório das próprias criações, que cresce a cada entrega. Pergunta antes de entrar em ação sempre que você pede um site ou dashboard.",
   "author": {
     "name": "carlos-dataengineer",
     "url": "https://github.com/carlos-dataengineer"

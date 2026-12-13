@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 2210" width="1240" height="2210" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Fluxo completo do Design Systems Evolution</title>
+<desc id="desc">Do pedido de um site até a entrega, com a equipe de 14 agentes, as três aprovações do usuário e o laço de aprendizado em que cada criação entra no repertório com dados fictícios.</desc>
+<defs><marker id="seta-a1a1aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a1a1aa"/></marker><marker id="seta-34d399" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="seta-71717a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#71717a"/></marker><marker id="seta-fbbf24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker><marker id="seta-facc15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker><marker id="seta-fb7185" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb7185"/></marker>
+<pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern></defs>
+<rect width="1240" height="2210" rx="24" fill="#0b0c12"/>
+<rect width="1240" height="2210" rx="24" fill="url(#grade)"/>
+<text x="44" y="62" font-size="26" fill="#fafafa" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Design Systems Evolution · como tudo funciona</text>
+<text x="44" y="88" font-size="14" fill="#a1a1aa" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Do pedido à entrega, e como cada site entregue ensina o próximo.</text>
+<rect x="24" y="98" width="1192" height="324" rx="18" fill="#2dd4bf" fill-opacity="0.045" stroke="#2dd4bf" stroke-opacity="0.22"/><text x="44" y="124" font-size="13" fill="#2dd4bf" font-weight="700" letter-spacing="1.5" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">1 · ATIVAÇÃO AUTOMÁTICA</text><rect x="24" y="412" width="1192" height="414" rx="18" fill="#818cf8" fill-opacity="0.045" stroke="#818cf8" stroke-opacity="0.22"/><text x="44" y="438" font-size="13" fill="#818cf8" font-weight="700" letter-spacing="1.5" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">2 · ENTENDER O PEDIDO</text><rect x="24" y="816" width="1192" height="414" rx="18" fill="#f472b6" fill-opacity="0.045" stroke="#f472b6" stroke-opacity="0.22"/><text x="44" y="842" font-size="13" fill="#f472b6" font-weight="700" letter-spacing="1.5" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">3 · PLANEJAR E CRIAR O VISUAL</text><rect x="24" y="1220" width="1192" height="422" rx="18" fill="#fbbf24" fill-opacity="0.045" stroke="#fbbf24" stroke-opacity="0.22"/><text x="44" y="1246" font-size="13" fill="#fbbf24" font-weight="700" letter-spacing="1.5" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">4 · CONSTRUIR E REVISAR</text><rect x="24" y="1632" width="1192" height="446" rx="18" fill="#34d399" fill-opacity="0.045" stroke="#34d399" stroke-opacity="0.22"/><text x="44" y="1658" font-size="13" fill="#34d399" font-weight="700" letter-spacing="1.5" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">5 · ENTREGAR E APRENDER (FATOR X)</text>
+<rect x="400.0" y="144" width="480" height="56" rx="28.0" fill="#0d2b29" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="640" y="168.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Você pede um site ou dashboard</text>
+<text x="640" y="188.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >em qualquer pasta, em qualquer conversa</text>
+<rect x="400.0" y="234" width="480" height="62" rx="12" fill="#0d2b29" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="640" y="261.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Detector do plugin (hook)</text>
+<text x="640" y="281.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >reconhece pedidos de criação; ignora dúvidas, bugs e /comandos</text>
+<rect x="380.0" y="330" width="520" height="70" rx="12" fill="#2f2a08" stroke="#facc15" stroke-width="1.6"/>
+<text x="640" y="361.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Deseja usar a tecnologia de criação de sites</text>
+<text x="640" y="381.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >futuristas Design Systems Evolution?</text>
+<rect x="70.0" y="334" width="200" height="62" rx="12" fill="#1f1f24" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="170" y="361.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Não</text>
+<text x="170" y="381.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Claude segue normal</text>
+<rect x="400.0" y="458" width="480" height="62" rx="12" fill="#1b1d3d" stroke="#818cf8" stroke-width="1.6"/>
+<text x="640" y="485.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Diretor (skill criar-site)</text>
+<text x="640" y="505.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >define a pasta do site e anota tudo em _projeto/estado.md</text>
+<rect x="400.0" y="554" width="480" height="62" rx="12" fill="#1b1d3d" stroke="#818cf8" stroke-width="1.6"/>
+<circle cx="430.0" cy="585.0" r="17" fill="#818cf8"/>
+<text x="430.0" y="590.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >01</text>
+<text x="654" y="581.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Briefing</text>
+<text x="654" y="601.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >negócio, público, objetivo, tom e o que falta saber</text>
+<rect x="400.0" y="650" width="480" height="70" rx="12" fill="#1b1d3d" stroke="#818cf8" stroke-width="1.6"/>
+<circle cx="430.0" cy="685.0" r="17" fill="#818cf8"/>
+<text x="430.0" y="690.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >02</text>
+<text x="654" y="681.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Curador de referências</text>
+<text x="654" y="701.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >escolhe 2 a 4 modelos e diz o que levar de cada um</text>
+<rect x="510.0" y="754" width="260" height="50" rx="25.0" fill="#2f2a08" stroke="#facc15" stroke-width="1.6"/>
+<text x="640" y="784.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Você aprova  A</text>
+<rect x="45.0" y="644" width="250" height="82" rx="12" fill="#1f1f24" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="170" y="681.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Referência</text>
+<text x="170" y="701.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >40 modelos · leve, médio ou pesado</text>
+<rect x="45.0" y="458" width="250" height="62" rx="12" fill="#1f1f24" stroke="#a1a1aa" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="170" y="485.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >1ª vez: download</text>
+<text x="170" y="505.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >≈260 MB, uma vez só</text>
+<rect x="395.0" y="862" width="230" height="62" rx="12" fill="#3a1830" stroke="#f472b6" stroke-width="1.6"/>
+<circle cx="425.0" cy="893.0" r="17" fill="#f472b6"/>
+<text x="425.0" y="898.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >03</text>
+<text x="524" y="889.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Arquitetura</text>
+<text x="524" y="909.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >páginas e seções</text>
+<rect x="655.0" y="862" width="230" height="62" rx="12" fill="#3a1830" stroke="#f472b6" stroke-width="1.6"/>
+<circle cx="685.0" cy="893.0" r="17" fill="#f472b6"/>
+<text x="685.0" y="898.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >04</text>
+<text x="784" y="889.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Textos</text>
+<text x="784" y="909.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >títulos, botões, SEO</text>
+<rect x="400.0" y="958" width="480" height="70" rx="12" fill="#3a1830" stroke="#f472b6" stroke-width="1.6"/>
+<circle cx="430.0" cy="993.0" r="17" fill="#f472b6"/>
+<text x="430.0" y="998.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >05</text>
+<text x="654" y="989.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Direção de arte</text>
+<text x="654" y="1009.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >cores, fontes, layout · diferente das criações anteriores</text>
+<rect x="395.0" y="1062" width="230" height="62" rx="12" fill="#3a1830" stroke="#f472b6" stroke-width="1.6"/>
+<circle cx="425.0" cy="1093.0" r="17" fill="#f472b6"/>
+<text x="425.0" y="1098.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >06</text>
+<text x="524" y="1089.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Design system</text>
+<text x="524" y="1109.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >tokens e componentes</text>
+<rect x="655.0" y="1062" width="230" height="62" rx="12" fill="#3a1830" stroke="#f472b6" stroke-width="1.6"/>
+<circle cx="685.0" cy="1093.0" r="17" fill="#f472b6"/>
+<text x="685.0" y="1098.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >07</text>
+<text x="784" y="1089.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Imagens e ícones</text>
+<text x="784" y="1109.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >otimizadas e licenciadas</text>
+<rect x="510.0" y="1158" width="260" height="50" rx="25.0" fill="#2f2a08" stroke="#facc15" stroke-width="1.6"/>
+<text x="640" y="1188.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Você aprova  B</text>
+<rect x="400.0" y="1266" width="480" height="70" rx="12" fill="#3a2c0c" stroke="#fbbf24" stroke-width="1.6"/>
+<circle cx="430.0" cy="1301.0" r="17" fill="#fbbf24"/>
+<text x="430.0" y="1306.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >08</text>
+<text x="654" y="1297.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Código do site</text>
+<text x="654" y="1317.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >HTML, CSS e JS, do celular ao monitor grande</text>
+<rect x="925.0" y="1262" width="210" height="78" rx="12" fill="#3a2c0c" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="1030" y="1297.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Modo adaptativo</text>
+<text x="1030" y="1317.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >alto, médio ou leve</text>
+<rect x="400.0" y="1370" width="480" height="62" rx="12" fill="#3a2c0c" stroke="#fbbf24" stroke-width="1.6"/>
+<circle cx="430.0" cy="1401.0" r="17" fill="#fbbf24"/>
+<text x="430.0" y="1406.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >09</text>
+<text x="654" y="1397.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Animações</text>
+<text x="654" y="1417.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >entrada, rolagem e interação</text>
+<rect x="275.0" y="1466" width="230" height="70" rx="12" fill="#3a2c0c" stroke="#fbbf24" stroke-width="1.6"/>
+<circle cx="305.0" cy="1501.0" r="17" fill="#fbbf24"/>
+<text x="305.0" y="1506.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >10</text>
+<text x="404" y="1497.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Acessibilidade</text>
+<text x="404" y="1517.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >WCAG 2.2 AA</text>
+<rect x="525.0" y="1466" width="230" height="70" rx="12" fill="#3a2c0c" stroke="#fbbf24" stroke-width="1.6"/>
+<circle cx="555.0" cy="1501.0" r="17" fill="#fbbf24"/>
+<text x="555.0" y="1506.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >10</text>
+<text x="654" y="1497.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >SEO e velocidade</text>
+<text x="654" y="1517.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >inclusive em aparelho fraco</text>
+<rect x="775.0" y="1466" width="230" height="70" rx="12" fill="#3a2c0c" stroke="#fbbf24" stroke-width="1.6"/>
+<circle cx="805.0" cy="1501.0" r="17" fill="#fbbf24"/>
+<text x="805.0" y="1506.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >10</text>
+<text x="904" y="1497.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Revisor de qualidade</text>
+<text x="904" y="1517.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >nota de 0 a 100</text>
+<rect x="510.0" y="1570" width="260" height="50" rx="25.0" fill="#2f2a08" stroke="#facc15" stroke-width="1.6"/>
+<text x="640" y="1600.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Você aprova  C</text>
+<rect x="375.0" y="1678" width="250" height="70" rx="12" fill="#0f3024" stroke="#34d399" stroke-width="1.6" stroke-dasharray="7 5"/>
+<circle cx="405.0" cy="1713.0" r="17" fill="#34d399"/>
+<text x="405.0" y="1718.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >11</text>
+<text x="514" y="1709.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Publicação</text>
+<text x="514" y="1729.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >só com o seu sim</text>
+<rect x="655.0" y="1678" width="250" height="70" rx="12" fill="#0f3024" stroke="#34d399" stroke-width="1.6"/>
+<circle cx="685.0" cy="1713.0" r="17" fill="#34d399"/>
+<text x="685.0" y="1718.0" font-size="13" fill="#0b0b10" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >12</text>
+<text x="794" y="1709.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Arquivista de evolução</text>
+<text x="794" y="1729.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >sempre, ao final</text>
+<rect x="615.0" y="1782" width="330" height="62" rx="12" fill="#0f3024" stroke="#34d399" stroke-width="1.6"/>
+<text x="780" y="1809.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Vitrine com dados fictícios</text>
+<text x="780" y="1829.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >site + design system + ficha.json</text>
+<rect x="615.0" y="1878" width="330" height="62" rx="12" fill="#0f3024" stroke="#34d399" stroke-width="1.6"/>
+<text x="780" y="1905.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Validação automática</text>
+<text x="780" y="1925.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >nenhum nome, contato ou foto real</text>
+<rect x="600.0" y="1974" width="360" height="82" rx="12" fill="#0f3024" stroke="#34d399" stroke-width="1.6"/>
+<text x="780" y="2011.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Evolução + REPERTORIO.md</text>
+<text x="780" y="2031.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >notas, lições, feedback e o que está saturado</text>
+<rect x="190.0" y="1782" width="300" height="62" rx="12" fill="#1f1f24" stroke="#a1a1aa" stroke-width="1.6"/>
+<text x="340" y="1809.0" font-size="15.5" fill="#fafafa" font-weight="650" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >Você recebe</text>
+<text x="340" y="1829.0" font-size="12.5" fill="#a1a1aa" font-weight="400" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >sites/&lt;nome&gt;/: site, design system e docs</text>
+<path d="M640,200 L640,232" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,296 L640,328" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M380.0,365.0 L272.0,365.0" fill="none" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#seta-a1a1aa)"/>
+<text x="325.0" y="357.0" font-size="12.5" fill="#a1a1aa" font-weight="600" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >não</text>
+<path d="M640,400 L640,456" fill="none" stroke="#facc15" stroke-width="1.8" marker-end="url(#seta-facc15)"/>
+<text x="650" y="422" font-size="12.5" fill="#facc15" font-weight="600" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >sim</text>
+<path d="M400.0,489.0 L297.0,489.0" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#seta-a1a1aa)"/>
+<path d="M170,520 L170,642" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#seta-a1a1aa)"/>
+<path d="M640,520 L640,552" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,616 L640,648" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M295.0,685.0 L398.0,685.0" fill="none" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#seta-a1a1aa)"/>
+<path d="M640,720 L640,752" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,804 L640,833.0 L510,833.0 L510,860" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M625.0,893.0 L653.0,893.0" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M770,924 L770,941.0 L640,941.0 L640,956" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1028 L640,1045.0 L510,1045.0 L510,1060" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1028 L640,1045.0 L770,1045.0 L770,1060" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M510,1124 L510,1141.0 L640,1141.0 L640,1156" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M770,1124 L770,1141.0 L640,1141.0 L640,1156" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M925.0,1301.0 L882.0,1301.0" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#seta-fbbf24)"/>
+<path d="M640,1208 L640,1264" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1336 L640,1368" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1432 L640,1449.0 L390,1449.0 L390,1464" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1432 L640,1464" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1432 L640,1449.0 L890,1449.0 L890,1464" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M390,1536 L390,1553.0 L640,1553.0 L640,1568" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1536 L640,1568" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M890,1536 L890,1553.0 L640,1553.0 L640,1568" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M275.0,1501.0 L70,1501.0 L70,1301.0 L398.0,1301.0" fill="none" stroke="#fb7185" stroke-width="1.8" marker-end="url(#seta-fb7185)"/>
+<text x="82" y="1341.0" font-size="12.5" fill="#fb7185" font-weight="600" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >reprovou: cada correção</text>
+<text x="82" y="1359.0" font-size="12.5" fill="#fb7185" font-weight="600" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >vai ao agente certo e</text>
+<text x="82" y="1377.0" font-size="12.5" fill="#fb7185" font-weight="600" text-anchor="start" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >a revisão roda de novo</text>
+<path d="M640,1620 L640,1649.0 L500,1649.0 L500,1676" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M640,1620 L640,1649.0 L780,1649.0 L780,1676" fill="none" stroke="#71717a" stroke-width="1.8" marker-end="url(#seta-71717a)"/>
+<path d="M625.0,1713.0 L653.0,1713.0" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#seta-34d399)"/>
+<path d="M780,1748 L780,1780" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#seta-34d399)"/>
+<path d="M780,1844 L780,1876" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#seta-34d399)"/>
+<path d="M780,1940 L780,1972" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#seta-34d399)"/>
+<path d="M500,1748 L500,1765 L340,1765 L340,1780" fill="none" stroke="#a1a1aa" stroke-width="1.8" marker-end="url(#seta-a1a1aa)"/>
+<path d="M960.0,2015.0 L1180,2015.0 L1180,685.0 L882.0,685.0" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#seta-34d399)"/>
+<path d="M1180,993.0 L882.0,993.0" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#seta-34d399)"/>
+<g transform="translate(1166,1350.0) rotate(-90)">
+<text x="0" y="0" font-size="13" fill="#34d399" font-weight="700" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" letter-spacing="2">O PRÓXIMO SITE APRENDE COM ESTE</text>
+</g>
+<text x="1172" y="673.0" font-size="12" fill="#34d399" font-weight="600" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >recomenda as mais parecidas</text>
+<text x="1172" y="981.0" font-size="12" fill="#34d399" font-weight="600" text-anchor="end" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" >evita repetir o saturado</text>
+<text x="620.0" y="2148" font-size="12.5" fill="#71717a" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Caixas numeradas: os 14 agentes · amarelo: pontos em que você decide · tracejado: automático ou opcional · Referência e Evolução ficam na pasta de dados do plugin</text>
+</svg>

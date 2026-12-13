@@ -12,7 +12,7 @@ Um site só é entregue com **≥ 85 pontos e nenhum item bloqueante**. Quem apl
 | **Mídia** | 6 | Imagens nítidas, coerentes com a linguagem visual, otimizadas, com licença e alt. |
 | **Movimento e interação** | 8 | Animações com propósito, suaves (60fps), curtas; `prefers-reduced-motion` respeitado; feedback em toda interação. |
 | **Acessibilidade (WCAG 2.2 AA)** | 12 | Contraste, teclado, foco visível, semântica, formulários acessíveis. |
-| **Performance** | 10 | LCP ≤ 2,5s, CLS ≤ 0,1, INP ≤ 200ms no mobile; Lighthouse ≥ 90 nas quatro categorias. |
+| **Performance** | 10 | LCP ≤ 2,5s, CLS ≤ 0,1, INP ≤ 200ms no mobile; Lighthouse ≥ 90 nas quatro categorias; fluido nos três níveis de desempenho (alto, médio e leve) e com CPU 4× mais lenta. |
 | **SEO técnico** | 6 | Title/meta/OG/canonical, JSON-LD real, sitemap, robots, 404. |
 
 ## Bloqueantes (reprovam independentemente da nota)
@@ -20,6 +20,7 @@ Um site só é entregue com **≥ 85 pontos e nenhum item bloqueante**. Quem apl
 - Erro no console que quebra funcionalidade.
 - Contraste abaixo de 4,5:1 em texto de corpo; site inoperável por teclado.
 - Rolagem horizontal em 360px.
+- Site que trava, pisca ou perde conteúdo no nível leve (`?desempenho=leve`) ou com a CPU 4× mais lenta; efeito caro sem equivalente leve.
 - Conteúdo, logo ou imagem copiado das referências; fato inventado sobre o negócio.
 - Chave secreta exposta no código.
 

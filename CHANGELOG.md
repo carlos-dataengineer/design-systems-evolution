@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 (2026-12-12)
+
+O plugin passa a aprender com o próprio repertório e os sites passam a se ajustar ao aparelho.
+
+- Novo agente `arquivista-de-evolucao` (etapa 12). Ao fim de cada projeto, ele guarda a criação em `Evolução/` como uma referência nova: vitrine do site com dados fictícios, design system com a aba Vitrine e `ficha.json` com tipo, nicho, atmosfera, cores, fontes, assinaturas, técnicas, nota, feedback do usuário e lições.
+- Novo `scripts/repertorio.py`: numera as versões, valida que a vitrine não tem dados reais (e-mail, telefone, CPF, CNPJ, chaves e nomes do cliente), recomenda as criações mais parecidas com o briefing pesando nota e aprovação, aponta o que está saturado e consolida tudo em `REPERTORIO.md`.
+- O curador consulta o repertório antes de escolher e sempre inclui pelo menos uma referência de fora. O diretor de arte precisa diferir das criações mais parecidas em pelo menos 2 de 4 pontos.
+- O diretor anota o feedback do usuário em cada aprovação; o revisor escreve lições reaproveitáveis.
+- Modo adaptativo em todo site (`templates/site/`): três níveis de desempenho (alto, médio e leve) escolhidos pelo aparelho e pela fluidez medida, com a mesma identidade visual nos três. Testável com `?desempenho=leve`.
+- Frontend, motion, direção de arte, SEO/performance e revisão passam a cuidar de aparelhos fracos. A rubrica reprova o site que trava ou pisca no nível leve.
+- O catálogo marca o peso de cada referência (leve, médio ou pesado). Na galeria, os pesados abrem a prévia em vez do modelo ao vivo, e há um filtro "Leves".
+- A galeria da Evolução mostra nota, tipo, nicho e o link da vitrine.
+- Fluxograma completo do projeto no README (`docs/img/fluxo-completo.svg`), gerado por `scripts/gerar_diagrama.py`.
+- 51 testes automáticos.
+
 ## 1.1.0 (2026-12-12)
 
 Revisão geral de robustez.

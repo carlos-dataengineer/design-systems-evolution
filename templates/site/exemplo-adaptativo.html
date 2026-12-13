@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo de desempenho adaptativo</title>
+<!-- No site real, o conteúdo de adaptativo.js vai INLINE aqui, antes do CSS. -->
+<script src="adaptativo.js"></script>
+<link rel="stylesheet" href="adaptativo.css">
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #0b0c12; color: #f4f4f5; }
+  .hero { position: relative; min-height: 70vh; display: grid; place-items: center; overflow: hidden; }
+  .hero canvas, .hero .fundo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .fundo { background: radial-gradient(60% 60% at 30% 40%, #4f46e5 0%, transparent 70%), radial-gradient(50% 50% at 75% 60%, #db2777 0%, transparent 70%), #0b0c12; }
+  .cartao { position: relative; padding: 32px 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,.15); }
+  .pulso { width: 12px; height: 12px; border-radius: 50%; background: #34d399; display: inline-block; animation: pulso 1.2s ease-in-out infinite; }
+  @keyframes pulso { 50% { transform: scale(1.6); opacity: .4; } }
+  code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas class="so-alto" id="tela3d" aria-hidden="true"></canvas>
+  <div class="fundo sem-alto" aria-hidden="true"></div>
+  <div class="cartao vidro">
+    <h1>Mesma identidade em qualquer aparelho</h1>
+    <p><span class="pulso" data-anima></span> Nível atual: <code id="nivel">?</code></p>
+    <p>Teste com <code>?desempenho=leve</code>, <code>?desempenho=medio</code> ou <code>?desempenho=alto</code>.</p>
+  </div>
+</section>
+<script>
+  // O efeito caro só existe no nível alto e desliga sozinho se o aparelho engasgar.
+  var tela = document.getElementById("tela3d"), ligado = false, id;
+  function desenhar(t) {
+    var ctx = tela.getContext("2d"), k = desempenho.dpr();
+    tela.width = tela.clientWidth * k; tela.height = tela.clientHeight * k;
+    ctx.fillStyle = "#0b0c12"; ctx.fillRect(0, 0, tela.width, tela.height);
+    for (var i = 0; i < 40; i++) {
+      ctx.fillStyle = i % 2 ? "rgba(79,70,229,.5)" : "rgba(219,39,119,.5)";
+      ctx.beginPath();
+      ctx.arc((Math.sin(t / 900 + i) * .4 + .5) * tela.width, (Math.cos(t / 1100 + i * 1.7) * .4 + .5) * tela.height, 40 * k, 0, 7);
+      ctx.fill();
+    }
+    if (ligado) id = requestAnimationFrame(desenhar);
+  }
+  function atualizar() {
+    document.getElementById("nivel").textContent = desempenho.nivel();
+    var deve = desempenho.permite("particulas");
+    if (deve && !ligado) { ligado = true; id = requestAnimationFrame(desenhar); }
+    if (!deve && ligado) { ligado = false; cancelAnimationFrame(id); }
+  }
+  desempenho.aoMudar(atualizar);
+  atualizar();
+</script>
+</body>
+</html>

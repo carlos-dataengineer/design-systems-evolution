@@ -25,6 +25,8 @@ Entrada de seções ao rolar (fade + deslocamento curto), revelação de título
 - Conteúdo visível sem JS: estados iniciais escondidos só quando o JS confirmar que vai animar (ex.: classe `js` no `html`).
 - `@media (prefers-reduced-motion: reduce)`: desligue deslocamentos, parallax e loops; mantenha só mudanças de opacidade curtas.
 - Use IntersectionObserver ou CSS scroll-driven animations antes de recorrer a bibliotecas. GSAP/Lenis só se o efeito exigir; carregue com `defer`.
+- Três níveis de desempenho (veja `<PLUGIN>/templates/site/adaptativo.css`): no **alto** vale o repertório inteiro; no **médio**, sem 3D, sem partículas e sem vídeo de fundo; no **leve**, só transições curtas de opacidade e `transform`, sem animação contínua e sem efeitos ligados à rolagem. Use `desempenho.permite()` no JavaScript e as classes `.so-alto`/`.sem-alto` no HTML.
+- Animação contínua sempre com `data-anima` (pausa fora da tela) e no máximo 3 rodando ao mesmo tempo na tela.
 - Nenhuma animação bloqueia a leitura ou o clique do CTA. LCP não pode piorar por causa de animação no hero.
 
 Devolva ao Diretor: lista de animações aplicadas e o impacto no peso de JS.

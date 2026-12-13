@@ -19,7 +19,9 @@ claude plugin validate .
 python -m unittest discover -s tests -v
 ```
 
-Os testes não usam internet nem dependências externas (o Pillow é opcional) e cobrem o detector de pedidos, o download e o catálogo com uma galeria falsa, e a consistência entre manifestos, agentes, skills e hooks. Eles também rodam no GitHub Actions em Windows, macOS e Linux a cada envio.
+Mudou a esteira (agentes, etapas ou aprovações)? Redesenhe o fluxograma do README com `python scripts/gerar_diagrama.py` e atualize `docs/fluxo.md`.
+
+Os testes não usam internet nem dependências externas (o Pillow é opcional) e cobrem o detector de pedidos, o download e o catálogo com uma galeria falsa, o repertório (versões, validação de dados fictícios, recomendação e lições), o peso das referências e o modo adaptativo, e a consistência entre manifestos, agentes, skills e hooks. Eles também rodam no GitHub Actions em Windows, macOS e Linux a cada envio.
 
 Se você já tinha o plugin instalado pelo GitHub, desinstale antes para não ter dois iguais.
 
@@ -28,12 +30,13 @@ Se você já tinha o plugin instalado pelo GitHub, desinstale antes para não te
 | Pasta | Conteúdo |
 |---|---|
 | `.claude-plugin/` | `plugin.json`, `marketplace.json` e o ícone |
-| `agents/` | os 13 agentes. Eles não usam caminhos fixos: recebem do diretor `<PLUGIN>`, `<DADOS>`, `<REFERENCIAS>`, `<EVOLUCAO>` e `<SITE>` |
+| `agents/` | os 14 agentes. Eles não usam caminhos fixos: recebem do diretor `<PLUGIN>`, `<DADOS>`, `<REFERENCIAS>`, `<EVOLUCAO>` e `<SITE>` |
 | `skills/criar-site/` | o diretor. Resolve `${CLAUDE_PLUGIN_ROOT}` e `${CLAUDE_PLUGIN_DATA}` e passa os caminhos absolutos para os agentes |
 | `skills/atualizar-referencias/` | baixa ou atualiza a biblioteca |
 | `hooks/` | `hooks.json` registra o hook `UserPromptSubmit`; `sugestao.sh` chama `sugestao.py`, que detecta pedidos de site ou dashboard |
 | `scripts/` | `baixar_referencias.py <destino>` e `gerar_catalogo.py <pasta>` |
 | `templates/`, `docs/` | modelos de briefing e estado, fluxo e critérios de qualidade |
+| `templates/site/` | modo adaptativo que todo site usa (`adaptativo.js`, `adaptativo.css` e um exemplo) |
 | `tests/` | testes automáticos com `unittest` |
 | `.github/workflows/` | CI que roda os testes em três sistemas e duas versões do Python |
 
